@@ -56,3 +56,9 @@ home-manager switch --flake '.#nonlogical@nonlogicals-bazzite'
 ```
 
 The shell and Git bridges keep conventional startup files mutable. VSCodium settings and keybindings are generated from `hosts/nonlogicals-bazzite/users/nonlogical/home/vscodium.nix`; edit that module and switch the profile to change them. Existing extensions and application state remain in their native locations. The profile also starts LM Studio from its Gear Lever AppImage when the graphical desktop session begins. See [.agents-plans/bazzite-migration.md](.agents-plans/bazzite-migration.md) for the local activation and recovery record.
+
+## OpenCode server access
+
+The Bazzite profile manages `opencode.service` for the existing shared background server. User lingering allows its enabled user unit to start at boot before desktop login. The native OpenCode installation retains its credentials, provider settings, and LAN listener.
+
+Run `opencode pair` to generate a one-time sign-in link and QR code using `http://bazzite.test:49374`. The host's Nix-managed CLI entry point supplies the supported `pair --url` flag by default; explicit `--url`, `--remote`, and help requests pass through unchanged. Other commands continue to use the installed native executable. Client devices must resolve `bazzite.test` to this machine's LAN address.

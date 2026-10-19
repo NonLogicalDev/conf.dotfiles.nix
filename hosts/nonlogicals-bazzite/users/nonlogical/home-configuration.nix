@@ -6,6 +6,7 @@
     inputs.self.homeModules.suiteDeveloperBase
     ./home/vscodium.nix
     ./home/lm-studio.nix
+    ./home/opencode.nix
     ./home/tmux.nix
   ];
 
