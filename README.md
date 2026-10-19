@@ -38,3 +38,21 @@ The flake is Blueprint-native and is intended to grow into three system-profile 
   `hosts/integration-test-suite/users/testuser/home-configuration.nix`. Run
   `just -f integration/test-suite/Justfile up`, then inspect it with `just -f
   integration/test-suite/Justfile exec`.
+
+## Bazzite Activation
+
+The `nonlogical@nonlogicals-bazzite` standalone Home Manager profile targets the existing x86_64 Linux Bazzite desktop. It imports `core` and `suiteDeveloperBase` and manages the native RPM VSCodium preferences without installing another editor package.
+
+Build and inspect the generated files first:
+
+```sh
+nix build '.#legacyPackages.x86_64-linux.homeConfigurations."nonlogical@nonlogicals-bazzite".activationPackage' --out-link /tmp/nonlogicals-bazzite-home
+```
+
+Before the first activation, preserve existing managed paths and detach conflicting Dotter hooks and links. Then activate through Home Manager:
+
+```sh
+home-manager switch --flake '.#nonlogical@nonlogicals-bazzite'
+```
+
+The shell and Git bridges keep conventional startup files mutable. VSCodium settings and keybindings are generated from `hosts/nonlogicals-bazzite/users/nonlogical/home/vscodium.nix`; edit that module and switch the profile to change them. Existing extensions and application state remain in their native locations. The profile also starts LM Studio from its Gear Lever AppImage when the graphical desktop session begins. See [.agents-plans/bazzite-migration.md](.agents-plans/bazzite-migration.md) for the local activation and recovery record.
