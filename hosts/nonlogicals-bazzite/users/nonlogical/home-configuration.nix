@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
@@ -16,6 +16,9 @@
     username = "nonlogical";
     homeDirectory = "/home/nonlogical";
   };
+
+  home.packages = [ pkgs.iosevka ];
+  fonts.fontconfig.enable = true;
 
   # Bazzite owns the OS and native graphical applications. This profile is
   # standalone Home Manager on the existing Linux desktop.
