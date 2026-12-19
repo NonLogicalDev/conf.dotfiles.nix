@@ -61,7 +61,7 @@ Before the first activation, preserve existing managed paths and detach conflict
 home-manager switch --flake '.#nonlogical@nonlogicals-bazzite'
 ```
 
-The shell and Git bridges keep conventional startup files mutable. VSCodium settings and keybindings are generated from `hosts/nonlogicals-bazzite/users/nonlogical/home/vscodium.nix`; edit that module and switch the profile to change them. Existing extensions and application state remain in their native locations. The profile also starts LM Studio from its Gear Lever AppImage when the graphical desktop session begins. See [.agents-plans/bazzite-migration.md](.agents-plans/bazzite-migration.md) for the local activation and recovery record.
+The shell and Git bridges keep conventional startup files mutable. VSCodium settings and keybindings are generated from `hosts/nonlogicals-bazzite/users/nonlogical/home/vscodium.nix`; edit that module and switch the profile to change them. Existing extensions and application state remain in their native locations. See the [Bazzite migration record](docs/plans/bazzite-migration.md) for activation, startup and recovery details.
 
 ## OpenCode server access
 

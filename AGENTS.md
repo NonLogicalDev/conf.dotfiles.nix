@@ -55,4 +55,4 @@ Prefer `lib/` for reusable Nix helpers such as option builders, naming helpers, 
 
 - Run `nix flake check` after changing Nix files.
 - For documentation-only changes, a quick `nix flake check` is still preferred when cheap.
-- Keep the active `.agents-plans/` plan updated when changing project conventions or migration scope.
+- Update the active plan in [docs/plans](docs/plans/) when changing project conventions or migration scope.

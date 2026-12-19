@@ -19,7 +19,7 @@ The current dotfiles situation is treated as a working but chaotic garden. This 
 ## Decisions
 
 - Use `~/Projects/local/dotfiles-nix` as the local repo path.
-- Keep planning repo-local in `.agents-plans/` because this work is owned by this checkout.
+- Keep this checkout’s plans in `docs/plans/`.
 - Start with an empty `INIT` commit so all future scaffolding and migration work is visible as intentional changes.
 - Make the next migration step an inventory of Dotter and current dotfiles before writing Nix modules.
 - Keep secrets and machine-local volatile state out of the repo.
@@ -41,7 +41,7 @@ The current dotfiles situation is treated as a working but chaotic garden. This 
 1. [x] Create the local repo.
 2. [x] Create an empty `INIT` commit.
 3. [x] Add the initial README describing the migration goal and pacing.
-4. [x] Add the first `$Tasker_Plan` plan under `.agents-plans/`.
+4. [x] Add the first `$Tasker_Plan` plan to the repository. It now lives in `docs/plans/`.
 5. [x] Commit the README and plan as the first non-empty project commit.
 6. [x] Add a direct Blueprint flake skeleton for user and system profile management.
 7. [x] Validate the flake evaluates.
