@@ -7,8 +7,8 @@ readonly fixture
 trap 'rm -rf "$fixture"' EXIT
 mkdir -p "$fixture/bin"
 
-cat >"$fixture/bin/stg" <<'STG'
-#!/usr/bin/env bash
+printf '#!%s\n' "$BASH" >"$fixture/bin/stg"
+cat >>"$fixture/bin/stg" <<'STG'
 set -euo pipefail
 case "$1" in
   series)
@@ -23,8 +23,8 @@ case "$1" in
 esac
 STG
 
-cat >"$fixture/bin/gum" <<'GUM'
-#!/usr/bin/env bash
+printf '#!%s\n' "$BASH" >"$fixture/bin/gum"
+cat >>"$fixture/bin/gum" <<'GUM'
 set -euo pipefail
 case "$1" in
   choose) cat ;;
