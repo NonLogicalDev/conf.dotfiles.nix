@@ -5,14 +5,8 @@ let
 in
 {
   # The manual updater builds this AppImage from OpenAI's signed RPM.
-  home.file.".local/bin/update-chatgpt-appimage" = {
-    executable = true;
-    text = ''
-      #!/usr/bin/env bash
-      export APPIMAGETOOL="${config.home.homeDirectory}/.local/libexec/chatgpt-appimage/appimagetool"
-      exec /usr/bin/bash /var/home/nonlogical/AgentHome/attachments/scripts/update-chatgpt-appimage.sh "$@"
-    '';
-  };
+  home.file.".local/bin/update-chatgpt-appimage".source =
+    config.lib.file.mkOutOfStoreSymlink "/var/home/nonlogical/AgentHome/attachments/scripts/update-chatgpt-appimage.py";
 
   xdg.dataFile."applications/chatgpt.desktop".text = ''
     [Desktop Entry]
