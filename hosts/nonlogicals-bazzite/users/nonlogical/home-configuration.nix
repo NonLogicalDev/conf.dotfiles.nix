@@ -5,8 +5,6 @@
     inputs.self.homeModules.core
     inputs.self.homeModules.suiteDeveloperBase
     ./home/vscodium.nix
-    ./home/lm-studio.nix
-    ./home/chatgpt.nix
     ./home/plasma.nix
     ./home/opencode.nix
     ./home/tmux.nix
