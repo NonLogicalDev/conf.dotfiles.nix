@@ -1,7 +1,7 @@
 { config, ... }:
 
 let
-  app = "${config.home.homeDirectory}/AppImages/ChatGPT.AppImage";
+  app = "${config.home.homeDirectory}/AppImages/chatgpt.appimage";
 in
 {
   # The manual updater builds this AppImage from OpenAI's signed RPM.
