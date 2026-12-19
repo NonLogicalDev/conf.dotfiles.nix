@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ inputs, lib, pkgs, ... }:
 
 {
   imports = [
@@ -8,7 +8,10 @@
     ./shell
   ];
 
-  config.programs.btop.enable = true;
+  config = {
+    programs.btop.enable = true;
+    home.packages = [ inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.vcs-checkpoint-msg ];
+  };
 
   options.dotfiles.suites.environmentBase.shell.fzfTab.enableNativeModule = lib.mkOption {
     type = lib.types.bool;

@@ -1,5 +1,3 @@
-{ checkpointSave }:
-
 {
   # Tiny muscle-memory shorthands. These are intentionally boring and mirror
   # common Git subcommands rather than inventing new behavior.
@@ -80,10 +78,6 @@
   # Run commands from the repository root. This keeps fzf-selected paths and
   # helper scripts stable when invoked from nested directories.
   run = ''!f() { cd "`git root`"; "$@"; }; f'';
-
-  # Save all pending changes through the checkpoint command.
-  checkpoint = "!${checkpointSave} --all";
-  save = "checkpoint";
 
   # Interactive staging/reset/restore. These deliberately use porcelain output
   # plus fzf instead of a larger TUI so they remain small and scriptable.

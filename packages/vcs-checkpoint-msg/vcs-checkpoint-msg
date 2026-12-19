@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+
+usage() {
+  printf 'Usage: vcs-checkpoint-msg [--role ROLE] [NOTE]\n' >&2
+  exit 2
+}
+
+role=manual
+note=
+has_note=false
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --role)
+      [ "$#" -ge 2 ] || usage
+      role=$2
+      case "$role" in
+        ""|-*) usage ;;
+      esac
+      shift
+      ;;
+    -*) usage ;;
+    *)
+      [ "$has_note" = false ] || usage
+      note=$1
+      has_note=true
+      ;;
+  esac
+  shift
+done
+
+case "$role$note" in
+  *'
+'*|*"$(printf '\r')"*) usage ;;
+esac
+
+if [ -z "$note" ]; then
+  note=$(date '+%Y-%d-%mT%H-%M-%S')
+fi
+printf 'checkpoint:%s - %s\n' "$role" "$note"
