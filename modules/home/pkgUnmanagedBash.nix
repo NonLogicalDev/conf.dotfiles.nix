@@ -81,25 +81,29 @@ let
 
   sessionVariablesStr = config.lib.shell.exportAll bashCfg.sessionVariables;
 
+  historyVariables = lib.mergeAttrsList [
+    (optionalAttrs (bashCfg.historyFileSize != null) {
+      HISTFILESIZE = toString bashCfg.historyFileSize;
+    })
+    (optionalAttrs (bashCfg.historySize != null) {
+      HISTSIZE = toString bashCfg.historySize;
+    })
+    (optionalAttrs (bashCfg.historyFile != null) {
+      HISTFILE = ''"${bashCfg.historyFile}"'';
+    })
+    (optionalAttrs (bashCfg.historyControl != [ ]) {
+      HISTCONTROL = concatStringsSep ":" bashCfg.historyControl;
+    })
+    (optionalAttrs (bashCfg.historyIgnore != [ ]) {
+      HISTIGNORE = lib.escapeShellArg (concatStringsSep ":" bashCfg.historyIgnore);
+    })
+  ];
+
   historyControlStr = concatStringsSep "\n" (
-    (lib.mapAttrsToList (name: value: "${name}=${value}") (
-      (optionalAttrs (bashCfg.historyFileSize != null) {
-        HISTFILESIZE = toString bashCfg.historyFileSize;
-      })
-      // (optionalAttrs (bashCfg.historySize != null) {
-        HISTSIZE = toString bashCfg.historySize;
-      })
-      // (optionalAttrs (bashCfg.historyFile != null) {
-        HISTFILE = ''"${bashCfg.historyFile}"'';
-      })
-      // (optionalAttrs (bashCfg.historyControl != [ ]) {
-        HISTCONTROL = concatStringsSep ":" bashCfg.historyControl;
-      })
-      // (optionalAttrs (bashCfg.historyIgnore != [ ]) {
-        HISTIGNORE = lib.escapeShellArg (concatStringsSep ":" bashCfg.historyIgnore);
-      })
-    ))
-    ++ (optional (bashCfg.historyFile != null) ''mkdir -p "$(dirname "$HISTFILE")"'')
+    builtins.concatLists [
+      (lib.mapAttrsToList (name: value: "${name}=${value}") historyVariables)
+      (optional (bashCfg.historyFile != null) ''mkdir -p "$(dirname "$HISTFILE")"'')
+    ]
   );
 
   # This mirrors Home Manager's bash module output while still letting native
@@ -244,11 +248,11 @@ let
       enabledFiles = filterAttrs (_: file: file.enable) cfg.files;
     in
     {
-      home.file =
+      home.file = lib.mergeAttrsList [
         (mapAttrs' (
           name: file: nameValuePair "${hookDir name}/${file.hookName}" (mkHookFile name file)
         ) enabledFiles)
-        // (mapAttrs' (
+        (mapAttrs' (
           name: _:
           nameValuePair (dispatcherPath name) {
             text =
@@ -262,7 +266,8 @@ let
                   hookDir = "$HOME/${hookDir name}";
                 };
           }
-        ) enabledFiles);
+        ) enabledFiles)
+      ];
 
       home.activation = mapAttrs' (
         name: file:
@@ -271,16 +276,18 @@ let
             name = "bash ${name}";
             target = targetPath name;
             block = ''. "$HOME/${dispatcherPath name}"'';
-            placement = {
-              mode = "after-preamble";
-              relocateExisting = true;
-              preambleLineRegexes = [
-                "^#!"
-                "^#($|[[:space:]])"
-                "^[[:space:]]*$"
-              ];
-            }
-            // file.placement;
+            placement = lib.mergeAttrsList [
+              {
+                mode = "after-preamble";
+                relocateExisting = true;
+                preambleLineRegexes = [
+                  "^#!"
+                  "^#($|[[:space:]])"
+                  "^[[:space:]]*$"
+                ];
+              }
+              file.placement
+            ];
           }
         )
       ) enabledFiles;

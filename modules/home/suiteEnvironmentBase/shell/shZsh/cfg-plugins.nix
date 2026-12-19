@@ -7,14 +7,22 @@
 [
   # Extra completion definitions. Home Manager's zsh plugin support adds this
   # package to fpath before compinit runs.
-  ({
-    name = "zsh-completions";
-    src = pkgs.zsh-completions;
-  } // (if supportsPluginFunctions then {
-    functions = [ "share/zsh/site-functions" ];
-  } else {
-    completions = [ "share/zsh/site-functions" ];
-  }))
+  (pkgs.lib.mergeAttrsList [
+    {
+      name = "zsh-completions";
+      src = pkgs.zsh-completions;
+    }
+    (
+      if supportsPluginFunctions then
+        {
+          functions = [ "share/zsh/site-functions" ];
+        }
+      else
+        {
+          completions = [ "share/zsh/site-functions" ];
+        }
+    )
+  ])
 
   # Lightweight automatic quote/bracket pairing. This remains a zsh plugin
   # because Home Manager does not expose a higher-level option for it.

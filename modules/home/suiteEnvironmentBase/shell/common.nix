@@ -25,7 +25,7 @@ in
       extraOptions = [ "--group-directories-first" ];
     };
 
-    fzf =
+    fzf = lib.mergeAttrsList [
       {
         enable = true;
         enableZshIntegration = true;
@@ -35,10 +35,11 @@ in
           "--border"
         ];
       }
-      // lib.optionalAttrs (lib.hasAttrByPath [ "programs" "fzf" "historyWidget" "command" ] options) {
+      (lib.optionalAttrs (lib.hasAttrByPath [ "programs" "fzf" "historyWidget" "command" ] options) {
         # Atuin owns history search when this Home Manager release can disable it.
         historyWidget.command = "";
-      };
+      })
+    ];
 
     less = {
       enable = true;

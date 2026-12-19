@@ -31,6 +31,9 @@ pkgs.writeShellApplication {
         github = "nonlogical";
       }
     ];
-    platforms = lib.platforms.darwin ++ lib.platforms.linux;
+    platforms = builtins.concatLists [
+      lib.platforms.darwin
+      lib.platforms.linux
+    ];
   };
 }

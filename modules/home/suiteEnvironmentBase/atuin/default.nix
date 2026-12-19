@@ -222,13 +222,14 @@ in
 
   # Local server operation is exposed as explicit commands backed by the native
   # per-user service manager for each OS: launchd on macOS, systemd on Linux.
-  home.packages =
+  home.packages = builtins.concatLists [
     (lib.optionals pkgs.stdenv.isDarwin [
       atuinServerToolsLaunchd
     ])
-    ++ (lib.optionals (pkgs.stdenv.isLinux && config.systemd.user.enable) [
+    (lib.optionals (pkgs.stdenv.isLinux && config.systemd.user.enable) [
       atuinServerToolsSystemd
-    ]);
+    ])
+  ];
 
   # Create the mutable data directory the local server depends on without
   # hiding setup in a startup wrapper. macOS also needs a log directory because
@@ -239,30 +240,35 @@ in
   };
 
   launchd.agents.atuin-server = lib.mkIf pkgs.stdenv.isDarwin (
-    {
-      enable = true;
-      config = {
-        ProgramArguments = atuinServer.svcCmdStart;
-        EnvironmentVariables = atuinServer.svcEnvironment;
-        KeepAlive = {
-          Crashed = true;
-          SuccessfulExit = false;
-        };
-        ProcessType = "Background";
-        RunAtLoad = true;
-        StandardOutPath = "${atuinServer.svcDirectoryLaunchdLog}/launchd-stdout.log";
-        StandardErrorPath = "${atuinServer.svcDirectoryLaunchdLog}/launchd-stderr.log";
-      };
-    }
-    // lib.optionalAttrs
-      ((options.launchd.agents.type.getSubOptions [
-        "launchd"
-        "agents"
-        "atuin-server"
-      ]) ? domain)
+    lib.mergeAttrsList [
       {
-        domain = lib.mkDefault atuinServer.svcLaunchdDomain;
+        enable = true;
+        config = {
+          ProgramArguments = atuinServer.svcCmdStart;
+          EnvironmentVariables = atuinServer.svcEnvironment;
+          KeepAlive = {
+            Crashed = true;
+            SuccessfulExit = false;
+          };
+          ProcessType = "Background";
+          RunAtLoad = true;
+          StandardOutPath = "${atuinServer.svcDirectoryLaunchdLog}/launchd-stdout.log";
+          StandardErrorPath = "${atuinServer.svcDirectoryLaunchdLog}/launchd-stderr.log";
+        };
       }
+      (lib.optionalAttrs
+        (
+          (options.launchd.agents.type.getSubOptions [
+            "launchd"
+            "agents"
+            "atuin-server"
+          ]) ? domain
+        )
+        {
+          domain = lib.mkDefault atuinServer.svcLaunchdDomain;
+        }
+      )
+    ]
   );
 
   systemd.user.services.atuin-server = lib.mkIf (pkgs.stdenv.isLinux && config.systemd.user.enable) {

@@ -3,25 +3,27 @@
 let
   inherit (pkgs) lib;
   runtimePath = lib.makeBinPath (
-    (with pkgs; [
-      bash
-      zsh
-      coreutils
-      findutils
-      gnugrep
-      gnused
-      gawk
-      git
-      stgit
-      jq
-      fzf
-      gum
-      perl
-      file
-      tig
-      unixtools.column
-    ])
-    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.procps ]
+    builtins.concatLists [
+      (with pkgs; [
+        bash
+        zsh
+        coreutils
+        findutils
+        gnugrep
+        gnused
+        gawk
+        git
+        stgit
+        jq
+        fzf
+        gum
+        perl
+        file
+        tig
+        unixtools.column
+      ])
+      (lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.procps ])
+    ]
   );
 in
 pkgs.stdenvNoCC.mkDerivation {
@@ -87,6 +89,9 @@ pkgs.stdenvNoCC.mkDerivation {
 
   meta = {
     description = "Personal Git, StGit, filesystem, manual, and Steam helper commands";
-    platforms = lib.platforms.darwin ++ lib.platforms.linux;
+    platforms = builtins.concatLists [
+      lib.platforms.darwin
+      lib.platforms.linux
+    ];
   };
 }

@@ -79,7 +79,10 @@ let
     if text == null then "" else text;
 
   nativeZshOwnedFileKeys = unique (
-    (map nativeZshFileKey nativeZshFileNames) ++ (optional (config.lib.zsh.dotDirRel != ".") ".zshenv")
+    builtins.concatLists [
+      (map nativeZshFileKey nativeZshFileNames)
+      (optional (config.lib.zsh.dotDirRel != ".") ".zshenv")
+    ]
   );
 
   # Home Manager normally owns files below programs.zsh.dotDir. In unmanaged
@@ -157,34 +160,40 @@ let
     let
       enabledFiles = filterAttrs (_: file: file.enable) cfg.files;
       redirectedFiles = filterAttrs (name: _: name != "zshenv") enabledFiles;
-      managedPlacement = file: {
-        mode = "after-preamble";
-        relocateExisting = true;
-        preambleLineRegexes = [
-          "^#!"
-          "^#($|[[:space:]])"
-          "^[[:space:]]*$"
+      managedPlacement =
+        file:
+        lib.mergeAttrsList [
+          {
+            mode = "after-preamble";
+            relocateExisting = true;
+            preambleLineRegexes = [
+              "^#!"
+              "^#($|[[:space:]])"
+              "^[[:space:]]*$"
+            ];
+          }
+          file.placement
         ];
-      } // file.placement;
     in
     {
-      home.file =
+      home.file = lib.mergeAttrsList [
         (mapAttrs' (
           name: file:
           nameValuePair "${hookDir name}/${file.hookName}" {
             text = mkHookText name file;
           }
         ) enabledFiles)
-        // (mapAttrs' (
+        (mapAttrs' (
           name: _:
           nameValuePair (dispatcherPath name) {
             text = mkZshHookSourceBlock {
               hookDir = "$HOME/${hookDir name}";
             };
           }
-        ) enabledFiles);
+        ) enabledFiles)
+      ];
 
-      home.activation =
+      home.activation = lib.mergeAttrsList [
         (mapAttrs' (
           name: file:
           nameValuePair "unmanaged-zsh-${name}" (
@@ -200,7 +209,7 @@ let
             }
           )
         ) enabledFiles)
-        // (optionalAttrs (config.lib.zsh.dotDirRel != ".") (
+        (optionalAttrs (config.lib.zsh.dotDirRel != ".") (
           mapAttrs' (
             name: file:
             nameValuePair "unmanaged-zsh-dotdir-${name}" (
@@ -214,13 +223,17 @@ let
                     . "$HOME/.${name}"
                   fi
                 '';
-                placement = (managedPlacement file) // {
-                  relocateExisting = false;
-                };
+                placement = lib.mergeAttrsList [
+                  (managedPlacement file)
+                  {
+                    relocateExisting = false;
+                  }
+                ];
               }
             )
           ) redirectedFiles
-        ));
+        ))
+      ];
     };
 in
 {

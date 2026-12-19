@@ -49,7 +49,7 @@ in {
       assertion = name != "just" && builtins.match "[A-Za-z][A-Za-z0-9_-]*" name != null;
       message = "globalJust command names must be shell-safe names other than just.";
     }) cfg;
-    home.packages = [ pkgs.just ] ++ lib.attrValues wrappers;
+    home.packages = builtins.concatLists [ [ pkgs.just ] (lib.attrValues wrappers) ];
     xdg.configFile = lib.mapAttrs' (name: spec: lib.nameValuePair "global-just/${name}.just" {
       text = ''
         [private]
