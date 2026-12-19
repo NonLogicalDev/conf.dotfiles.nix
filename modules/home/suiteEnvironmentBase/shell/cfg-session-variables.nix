@@ -16,18 +16,10 @@
   LANG = "en_US.UTF-8";
   LC_ALL = "en_US.UTF-8";
 
-  # Prefer Neovim everywhere a shell-launched program asks for an editor. This
-  # is intentionally declarative instead of probing for nvim/vim/vi at startup.
-  EDITOR = "nvim";
-  PREFERRED_EDITOR = "nvim";
-  VISUAL = "nvim";
-
   # Default pager for programs that honor PAGER. Pager behavior/options are
   # configured in `programs.less` in the parent shell module.
   PAGER = "less";
 
-  # Preserve terminal capabilities expected by existing editor preferences.
-  NVIM_TUI_ENABLE_TRUE_COLOR = "1";
   TERM_ITALICS = "true";
 
 }

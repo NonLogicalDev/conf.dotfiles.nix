@@ -3,8 +3,7 @@
 {
   # `core` is the small Home Manager base every profile can import before it
   # chooses a larger suite. Keep it boring: framework glue, migration bridges,
-  # and state version only. Tool opinions belong in suites such as
-  # `suiteDeveloperBase`, not here.
+  # and state version only. Each profile selects its environment suites.
   imports = [
     ./pkgUnmanagedBash.nix
     ./pkgUnmanagedFish.nix

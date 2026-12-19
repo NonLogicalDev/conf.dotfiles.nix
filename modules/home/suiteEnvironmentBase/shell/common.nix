@@ -19,11 +19,6 @@ in
 
     bat.enable = true;
 
-    direnv = {
-      enable = true;
-      enableZshIntegration = true;
-    };
-
     eza = {
       enable = true;
       enableZshIntegration = false;
@@ -56,11 +51,6 @@ in
         "-w"
         "-z-4"
       ];
-    };
-
-    mise = {
-      enable = true;
-      enableZshIntegration = true;
     };
 
     vivid = {

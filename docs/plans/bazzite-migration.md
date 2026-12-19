@@ -2,7 +2,7 @@
 
 The local Bazzite owner keeps private recovery details in `~/.agents-home/plans/theme-007-bazzite-local-environment/` under plan 04, **Adopt Nix dotfiles**. The owner register is in `~/.agents-home/plans/OWNERS.md`.
 
-The `nonlogical@nonlogicals-bazzite` profile adopts the existing developer suite and native VSCodium preferences. Build and inspect the activation package before changing live configuration. Preserve Dotter sources and conflicting targets in a dated recovery location before activation. Host activation and recovery verification are tracked in the canonical plan.
+The `nonlogical@nonlogicals-bazzite` profile uses the Base, Dev and Extra environment suites and native VSCodium preferences. Build and inspect the activation package before changing live configuration. Preserve Dotter sources and conflicting targets in a dated recovery location before activation. Host activation and recovery verification are tracked in the canonical plan.
 
 The profile was activated on 2026-10-18 and the ordinary Home Manager switch command was verified. Full x86_64-linux flake checks, native shell startup, Neovim startup, generated VSCodium preferences, LM Studio desktop syntax, and local-only Atuin binding passed. Legacy Dotter links were detached while its source checkout and local edits were retained. The canonical completed plan contains private recovery details.
 

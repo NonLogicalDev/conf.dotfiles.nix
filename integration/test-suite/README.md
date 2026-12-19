@@ -1,6 +1,6 @@
 # Test Suite Integration
 
-This harness activates the reusable `suiteDeveloperBase` Home Manager module in
+This harness activates all three Home Manager environment suites in
 a clean Linux container so the resulting profile can be inspected manually. It
 uses a standard `Containerfile` plus Compose file so the same harness can run
 with Docker or another compatible OCI runtime.
@@ -11,7 +11,15 @@ profile `testuser@integration-test-suite`. That profile lives at
 imports the real flake modules:
 
 - `homeModules.core`
-- `homeModules.suiteDeveloperBase`
+- `homeModules.suiteEnvironmentBase`
+- `homeModules.suiteEnvironmentDev`
+- `homeModules.suiteEnvironmentExtra`
+
+To evaluate each suite independently on Linux without activating a profile, run this from the repository root.
+
+```sh
+nix eval --impure --json --file integration/test-suite/environment-suites.nix
+```
 
 The synthetic profile uses this test identity:
 

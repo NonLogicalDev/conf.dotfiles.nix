@@ -5,18 +5,12 @@
 }:
 
 let
-  # Concrete values come from dotfiles.suites.developerBase.scmIdentity in the
-  # host-user profile. Keep this file reusable across machines by avoiding
-  # literal names, email addresses, or personal namespace strings.
-  cfg = config.dotfiles.suites.developerBase;
+  inherit (config.dotfiles) scmIdentity;
 in
-
 {
-  # Shared source-control identity. This intentionally matches Jujutsu so the
-  # suite has one normal authorship surface.
   user = {
-    name = cfg.scmIdentity.name;
-    email = cfg.scmIdentity.email;
+    name = scmIdentity.name;
+    email = scmIdentity.email;
   };
 
   credential."https://gist.github.com".helper = [

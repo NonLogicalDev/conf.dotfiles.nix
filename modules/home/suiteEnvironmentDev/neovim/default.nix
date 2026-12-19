@@ -44,10 +44,14 @@
     ./plugins/vcs__jj.nix
   ];
 
-  # Neovim is managed through NixVim, not as a copied Dotter tree or a hand-built
-  # Home Manager wrapper. Nix owns the editor package, plugins, language servers,
-  # and small CLI tools the config calls from commands such as :RG, :FD, and
-  # Telescope live_grep.
+  # Select nvim as the shell editor only on hosts that install it.
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    PREFERRED_EDITOR = "nvim";
+    VISUAL = "nvim";
+    NVIM_TUI_ENABLE_TRUE_COLOR = "1";
+  };
+
   programs.nixvim = {
     enable = true;
     enableMan = false;

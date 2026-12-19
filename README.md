@@ -17,7 +17,7 @@ To build and inspect a profile before activating it:
 nix build '.#homeConfigurations."nonlogical@nonlogicals-mbp".activationPackage'
 ```
 
-The host profile composes the shared developer suite with local terminal/editor preferences, personal helper commands, existing tool paths, and an independently pinned Jujutsu version. Shell and Git entrypoints remain editable through the repository's managed include blocks. Changes to durable settings belong in the Nix modules.
+The host profile composes the three environment suites with local terminal/editor preferences, personal helper commands, existing tool paths, and an independently pinned Jujutsu version. Shell and Git entrypoints remain editable through the repository's managed include blocks. Changes to durable settings belong in the Nix modules.
 
 The Darwin scaffold is retained for future system management; it is not the activation entrypoint on this Determinate-managed Mac. Other existing Nix profile packages remain installed independently unless Home Manager owns the same package.
 
@@ -33,10 +33,22 @@ The Darwin scaffold is retained for future system management; it is not the acti
 - `hosts/<host>/users/<username>/home/<program>/default.nix` contains per-app user config when the app needs sibling files.
 - `lib/` contains Nix-native helper functions and data that do not produce artifacts by themselves.
 
+## Environment suites
+
+Import `homeModules.core` and select the suites needed by the host. Each suite works independently.
+
+| Home Manager module | Tools |
+| --- | --- |
+| [suiteEnvironmentBase](modules/home/suiteEnvironmentBase/default.nix) | Bash, Fish, Zsh, shell utilities, Atuin, btop and Git |
+| [suiteEnvironmentDev](modules/home/suiteEnvironmentDev/default.nix) | Jujutsu, Neovim, direnv and mise |
+| [suiteEnvironmentExtra](modules/home/suiteEnvironmentExtra/default.nix) | tmux and Zellij |
+
+Set `dotfiles.scmIdentity.name` and `dotfiles.scmIdentity.email` for Git or Jujutsu. Jujutsu also uses `dotfiles.scmIdentity.slug` for bookmark namespaces. The [Bazzite profile](hosts/nonlogicals-bazzite/users/nonlogical/home-configuration.nix) disables `dotfiles.suites.environmentBase.shell.fzfTab.enableNativeModule` for the system Zsh.
+
 ## Integration Harnesses
 
 - `integration/test-suite/` contains a container integration harness that
-  activates `suiteDeveloperBase` for a clean Linux test user named `testuser`.
+  activates the three environment suites for a clean Linux test user named `testuser`.
   It uses `Containerfile`, `compose.yml`, and `Justfile` so Docker is only the
   default runtime, not part of the file layout. It runs the normal Home Manager
   CLI against the Blueprint standalone profile
@@ -47,7 +59,7 @@ The Darwin scaffold is retained for future system management; it is not the acti
 
 ## Bazzite Activation
 
-The `nonlogical@nonlogicals-bazzite` standalone Home Manager profile targets the existing x86_64 Linux Bazzite desktop. It imports `core` and `suiteDeveloperBase` and manages the native RPM VSCodium preferences without installing another editor package.
+The `nonlogical@nonlogicals-bazzite` standalone Home Manager profile targets the existing x86_64 Linux Bazzite desktop. It imports `core` and all three environment suites and manages the native RPM VSCodium preferences without installing another editor package.
 
 Build and inspect the generated files first:
 

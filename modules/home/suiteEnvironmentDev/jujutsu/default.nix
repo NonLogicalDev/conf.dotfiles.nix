@@ -8,8 +8,8 @@ let
   # The suite derives personal bookmark namespaces from a neutral SCM slug.
   # This keeps immutable bookmark policy reusable across machines/users while
   # still protecting the current user's remote namespace by default.
-  cfg = config.dotfiles.suites.developerBase;
-  personalBookmarkGlob = "${cfg.scmIdentity.slug}/*";
+  inherit (config.dotfiles) scmIdentity;
+  personalBookmarkGlob = "${scmIdentity.slug}/*";
   immutableBookmarkRevset = "builtin_immutable_heads() | (bookmarks(glob:'${personalBookmarkGlob}'))";
 in
 
@@ -31,8 +31,8 @@ in
 
     settings = {
       user = {
-        name = cfg.scmIdentity.name;
-        email = cfg.scmIdentity.email;
+        name = scmIdentity.name;
+        email = scmIdentity.email;
       };
 
       ui = {

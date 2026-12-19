@@ -20,7 +20,7 @@ let
   );
   plugins = import ./cfg-plugins.nix {
     inherit pkgs supportsPluginFunctions;
-    enableFzfTabNativeModule = config.dotfiles.suites.developerBase.shell.fzfTab.enableNativeModule;
+    enableFzfTabNativeModule = config.dotfiles.suites.environmentBase.shell.fzfTab.enableNativeModule;
   };
   shellOptions = import ./cfg-options.nix;
 

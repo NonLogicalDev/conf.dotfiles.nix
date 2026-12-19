@@ -11,7 +11,9 @@
   # `testuser@integration-test-suite`.
   imports = [
     inputs.self.homeModules.core
-    inputs.self.homeModules.suiteDeveloperBase
+    inputs.self.homeModules.suiteEnvironmentBase
+    inputs.self.homeModules.suiteEnvironmentDev
+    inputs.self.homeModules.suiteEnvironmentExtra
   ];
 
   # Containers used for profile inspection normally do not run systemd as pid 1.
@@ -19,11 +21,9 @@
   # start them during activation. On Darwin this option should disappear.
   systemd.user.startServices = lib.mkIf pkgs.stdenv.isLinux "suggest";
 
-  dotfiles.suites.developerBase = {
-    scmIdentity = {
-      name = "Test User";
-      email = "testuser@example.test";
-      slug = "testuser";
-    };
+  dotfiles.scmIdentity = {
+    name = "Test User";
+    email = "testuser@example.test";
+    slug = "testuser";
   };
 }
