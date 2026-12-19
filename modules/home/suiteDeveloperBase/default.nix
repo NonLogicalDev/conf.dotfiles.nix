@@ -19,6 +19,8 @@
     ./zellij
   ];
 
+  config.programs.btop.enable = true;
+
   options.dotfiles.suites.developerBase = {
     shell.fzfTab.enableNativeModule = lib.mkOption {
       type = lib.types.bool;
