@@ -6,7 +6,7 @@ in
 {
   # The manual updater builds this AppImage from OpenAI's signed RPM.
   home.file.".local/bin/update-chatgpt-appimage".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.agents-home/resources/scripts/update-chatgpt-appimage.py";
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.agents-home/tools/update-chatgpt-appimage.py";
 
   xdg.dataFile."applications/chatgpt.desktop".text = ''
     [Desktop Entry]
