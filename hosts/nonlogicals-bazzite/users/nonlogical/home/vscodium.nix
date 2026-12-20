@@ -1,11 +1,26 @@
-{ config, pkgs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   json = pkgs.formats.json { };
+  exactContract = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.exact-contract-vsix;
 in
 {
-  # Keep VSCodium supplied by the host RPM. Manage its user preferences here;
-  # extensions and mutable workspace/global state remain with the application.
+  # Register just the pinned VSIX through the host RPM. Let VSCodium maintain
+  # the mutable extension index alongside manually installed extensions.
+  home.activation.installExactContract = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if [[ -x /usr/bin/codium && ! -v DRY_RUN ]]; then
+      if ! /usr/bin/codium --list-extensions --show-versions | grep -Fx 'exact.exact-contract@${exactContract.version}' >/dev/null; then
+        run /usr/bin/codium --install-extension ${exactContract}/exact-contract.vsix
+      fi
+    fi
+  '';
+
   xdg.configFile = {
     "VSCodium/User/settings.json".source = json.generate "vscodium-settings.json" {
       # KDE's Caps/Escape remap needs keyCode dispatch with the native editor.

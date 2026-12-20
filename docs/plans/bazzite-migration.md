@@ -15,3 +15,9 @@ Plan 06, **OpenCode server startup and hostname**, tracks declarative ownership 
 Plan 07, **Unattended AI startup**, tracks the approved automatic Plasma login with startup screen locking. The local `~/.agents-home/tools/setup-appimages.py` script installs ChatGPT and LM Studio autostart entries. Home Manager owns KDE's `LockOnStart` and `RequirePassword` settings. Bazzite's active Plasma Login Manager owns the system login policy in `/etc/plasmalogin.conf`; Home Manager does not manage that root-owned file. Its explicit `[Autologin]` keys are `User=nonlogical`, `Session=plasma`, `Relogin=false`. SDDM configuration is inactive on this host.
 
 The login policy is applied separately after the user profile is built and activated. Keep a backup of the original system file before changing it. Do not restart the display manager to test this change: observe a separately authorized normal boot. The canonical plan records recovery paths and distinguishes application launch from authenticated readiness when a wallet may still be locked.
+
+## VSCodium extensions
+
+The [Bazzite VSCodium module](../../hosts/nonlogicals-bazzite/users/nonlogical/home/vscodium.nix) registers [Exact Contract](../../packages/exact-contract-vsix.nix) through the native editor's CLI on activation when the pinned version is missing. VSCodium keeps its extension index and all other extensions. The VSIX comes from Expo's [exact2-final release](https://github.com/expo/exact/tree/exact2-final/editors/vscode). The optional Contract compiler and TypeScript content mapper are outside this configuration.
+
+Check the registration with `codium --list-extensions --show-versions | grep '^exact.exact-contract@'`. To remove it permanently, remove the activation step before running `codium --uninstall-extension exact.exact-contract`. Rolling back the profile alone leaves the registered extension in place.
