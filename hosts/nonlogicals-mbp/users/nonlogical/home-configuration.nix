@@ -2,11 +2,11 @@
 
 {
   imports = [
-    inputs.self.homeModules.core
-    inputs.self.homeModules.suiteEnvironmentBase
-    inputs.self.homeModules.suiteEnvironmentDev
-    inputs.self.homeModules.suiteEnvironmentExtra
-    inputs.self.homeModules.suiteGraphicalApps
+    inputs.self.homeModules.nl-core
+    inputs.self.homeModules.nl-suite-env-base
+    inputs.self.homeModules.nl-suite-env-dev
+    inputs.self.homeModules.nl-suite-env-extra
+    inputs.self.homeModules.nl-suite-graphical
     ./home/local-tools.nix
     ./home/commands.nix
     ./home/terminals
@@ -15,7 +15,7 @@
     ./home/vscode
   ];
 
-  dotfiles.scmIdentity = {
+  nl-scm-identity = {
     name = "Oleg Utkin";
     email = "hello@nonlogical.net";
     slug = "oleg.utkin";

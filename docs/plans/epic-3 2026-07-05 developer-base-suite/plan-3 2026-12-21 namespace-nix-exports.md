@@ -1,0 +1,25 @@
+---
+date: 2026-12-21
+status: complete
+subject: namespace-nix-exports
+---
+
+# Namespace Nix exports
+
+Use `nl-` for Home Manager modules, library namespaces, the command collection and the editor artifact. Keep existing executable names and the programs selected by each profile. Combine the unmanaged integrations behind one module with independent program options.
+
+## Assumptions and conditions
+
+- R1 | rule | human | chat-5e1cbae3c193 | The approved rename uses the nl prefix and programs.nl-unmanaged. The follow-up specifies sh-bash, sh-fish and sh-zsh for shell directories.
+- R2 | rule | human | chat-5e1cbae3c193 | The follow-up permits unprefixed package names for opn and vcs-checkpoint-msg. Keep these names so their commands continue to match their package names. This narrows the original package rename in R1.
+- C1 | condition | external | chat-5e1cbae3c193 | The [project rules](../../../AGENTS.md) require Blueprint and a flake check for changes to Nix files.
+
+## Verification
+
+Compare the three profiles before and after the rename. Check suite selection, package outputs, command names and shell completions.
+
+The x86_64-linux flake check and both Linux profile builds passed. All three environment suites evaluated independently. The Global Just tests passed in Bash, Fish and Zsh.
+
+- Bazzite kept identical Home Manager file and package outputs. The activation script refers to the renamed VSIX and the new generation.
+- The integration profile kept its activation derivation.
+- The macOS profile evaluated with the same file targets and session variables. The command package name and its store path in Git aliases changed. No Darwin build or activation was performed.

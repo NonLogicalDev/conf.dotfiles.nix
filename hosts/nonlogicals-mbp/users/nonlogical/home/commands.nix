@@ -6,7 +6,7 @@
 }:
 
 let
-  commands = (inputs.self.mkPackagesFor pkgs).developer-commands;
+  commands = (inputs.self.mkPackagesFor pkgs).nl-dev-commands;
   gitUtils = lib.getExe' commands "git-utils";
   stgUtils = lib.getExe' commands "stg-utils";
 in

@@ -2,10 +2,10 @@
 
 {
   imports = [
-    inputs.self.homeModules.core
-    inputs.self.homeModules.suiteEnvironmentBase
-    inputs.self.homeModules.suiteEnvironmentDev
-    inputs.self.homeModules.suiteEnvironmentExtra
+    inputs.self.homeModules.nl-core
+    inputs.self.homeModules.nl-suite-env-base
+    inputs.self.homeModules.nl-suite-env-dev
+    inputs.self.homeModules.nl-suite-env-extra
     ./home/vscodium.nix
     ./home/plasma.nix
     ./home/opencode.nix
@@ -25,9 +25,9 @@
   targets.genericLinux.enable = true;
 
   # Use the portable shell implementation with the host-provided Zsh SysExt.
-  dotfiles.suites.environmentBase.shell.fzfTab.enableNativeModule = false;
+  nl-suite-env-base.shell.fzfTab.enableNativeModule = false;
 
-  dotfiles.scmIdentity = {
+  nl-scm-identity = {
     name = "NonLogical";
     email = "oleg@nonlogical.net";
     slug = "nonlogical";

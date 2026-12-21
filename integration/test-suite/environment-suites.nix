@@ -14,7 +14,7 @@ let
       inherit pkgs;
       extraSpecialArgs = { inherit inputs; };
       modules = [
-        homeModules.core
+        homeModules.nl-core
         suite
         {
           home.username = "testuser";
@@ -28,14 +28,14 @@ let
     name = "Test User";
     email = "testuser@example.test";
   };
-  base = profile homeModules.suiteEnvironmentBase { dotfiles.scmIdentity = identity; };
-  dev = profile homeModules.suiteEnvironmentDev {
-    dotfiles.scmIdentity = mergeAttrsList [
+  base = profile homeModules.nl-suite-env-base { nl-scm-identity = identity; };
+  dev = profile homeModules.nl-suite-env-dev {
+    nl-scm-identity = mergeAttrsList [
       identity
       { slug = "testuser"; }
     ];
   };
-  extra = profile homeModules.suiteEnvironmentExtra { };
+  extra = profile homeModules.nl-suite-env-extra { };
   check =
     cfg: baseEnabled: devEnabled: extraEnabled:
     let

@@ -18,6 +18,6 @@ The login policy is applied separately after the user profile is built and activ
 
 ## VSCodium extensions
 
-The [Bazzite VSCodium module](../../hosts/nonlogicals-bazzite/users/nonlogical/home/vscodium.nix) registers [Exact Contract](../../packages/exact-contract-vsix.nix) through the native editor's CLI on activation when the pinned version is missing. VSCodium keeps its extension index and all other extensions. The VSIX comes from Expo's [exact2-final release](https://github.com/expo/exact/tree/exact2-final/editors/vscode). The optional Contract compiler and TypeScript content mapper are outside this configuration.
+The [Bazzite VSCodium module](../../hosts/nonlogicals-bazzite/users/nonlogical/home/vscodium.nix) registers [Exact Contract](../../packages/nl-editor-exact-contract-vsix.nix) through the native editor's CLI on activation when the pinned version is missing. VSCodium keeps its extension index and all other extensions. The VSIX comes from Expo's [exact2-final release](https://github.com/expo/exact/tree/exact2-final/editors/vscode). The optional Contract compiler and TypeScript content mapper are outside this configuration.
 
 Check the registration with `codium --list-extensions --show-versions | grep '^exact.exact-contract@'`. To remove it permanently, remove the activation step before running `codium --uninstall-extension exact.exact-contract`. Rolling back the profile alone leaves the registered extension in place.

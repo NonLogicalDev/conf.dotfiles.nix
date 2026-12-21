@@ -8,7 +8,7 @@
 
 let
   json = pkgs.formats.json { };
-  exactContract = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.exact-contract-vsix;
+  exactContract = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.nl-editor-exact-contract-vsix;
 in
 {
   # Register just the pinned VSIX through the host RPM. Let VSCodium maintain

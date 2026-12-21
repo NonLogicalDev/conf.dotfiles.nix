@@ -21,16 +21,16 @@ Read this file before editing the repo. This project manages user and system pro
 - Do not migrate real dotfiles before inventorying Dotter ownership and current behavior.
 - Treat existing dotfiles as behavioral source material, not as target structure. Prefer idiomatic Home Manager/Nix options and small companion files over exact copies, preserved ordering, or large literal config strings.
 - Keep shared modules free of personal host/user constants unless the value is genuinely shared.
-- Keep `modules/home/core.nix` explicitly light during bootstrap. Do not add common packages there until inventory shows what should be owned.
+- Keep `modules/home/nl-core.nix` explicitly light during bootstrap. Do not add common packages there until inventory shows what should be owned.
 - Do not create fake hosts. Add `hosts/<host>/configuration.nix`, `darwin-configuration.nix`, or `system-configuration.nix` only for real machines.
 
 ## Blueprint Layout
 
 Use Blueprint's folders by what they produce:
 
-- `packages/<name>.nix` or `packages/<name>/default.nix` contains package derivations and other buildable artifacts.
-- `modules/home/pkg<Name>.nix` or `modules/home/pkg<Name>/default.nix` contains lower-level Home Manager integrations for one program or package family, using camelCase after the `pkg` prefix.
-- `modules/home/suite<Name>.nix` or `modules/home/suite<Name>/default.nix` contains higher-level Home Manager compositions that enable multiple programs or integrations together, using camelCase after the `suite` prefix.
+- Use `packages/nl-<category>-<name>` for collections and artifacts. Keep the command name for packages that provide one executable, such as `opn` and `vcs-checkpoint-msg`.
+- Use `modules/home/nl-<name>` for integrations and `modules/home/nl-suite-<name>` for suites. Use a single `.nix` file or a directory with `default.nix` when there are companion files.
+- Group related entries by name. For example, `nl-suite-env-base/shell/` contains `sh-bash`, `sh-fish` and `sh-zsh`.
 - `modules/darwin/`, `modules/nixos/`, and `modules/system-manager/` contain shared system modules.
 - `hosts/<host>/` contains host-specific system facts.
 - `hosts/<host>/users/<username>/home-configuration.nix` contains the per-user Home Manager enablement choices for that host.
@@ -38,13 +38,12 @@ Use Blueprint's folders by what they produce:
 - `hosts/<host>/users/<username>/home/<program>/default.nix` contains per-app user config when the app needs sibling files.
 - `lib/` contains Nix-native helper functions and data that do not produce artifacts by themselves.
 
-Prefer `lib/` for reusable Nix helpers such as option builders, naming helpers, small module constructors, shared predicates, or data normalization. If it grows, split it by namespace, for example `lib/home/`, `lib/packages/`, or `lib/hosts/`, then re-export those helpers from `lib/default.nix`.
+Group reusable Nix helpers by namespace in `lib/` and export them through `lib/default.nix`. For example, `lib/nl-home/managed-block.nix` provides `inputs.self.lib.nl-home.managedBlock`.
 
 ## Package And Module Boundaries
 
-- Package derivations belong under `packages/<name>.nix` or `packages/<name>/default.nix`.
-- Low-level Home Manager integrations belong under `modules/home/pkg<Name>.nix` or `modules/home/pkg<Name>/default.nix`.
-- Higher-level Home Manager bundles belong under `modules/home/suite<Name>.nix` or `modules/home/suite<Name>/default.nix`.
+- Keep package derivations under `packages/`. Keep their Home Manager configuration under `modules/home/`.
+- Use one module for related options such as `programs.nl-unmanaged`. Keep each program’s implementation separate.
 - `hosts/<host>/users/<username>/home-configuration.nix` should choose what to enable for that user on that host; reusable behavior belongs in modules.
 - Host-user app configuration belongs under `hosts/<host>/users/<username>/home/<program>.nix`, or under `hosts/<host>/users/<username>/home/<program>/default.nix` when the program needs companion files.
 - `users.users.<name>.home` is a nix-darwin system option and belongs in the Darwin host layer, not inside Home Manager modules.
