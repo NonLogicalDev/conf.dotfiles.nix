@@ -23,7 +23,7 @@
   # start them during activation. On Darwin this option should disappear.
   systemd.user.startServices = lib.mkIf pkgs.stdenv.isLinux "suggest";
 
-  nl-scm-identity = {
+  nl-mod-scm.identity = {
     name = "Test User";
     email = "testuser@example.test";
     slug = "testuser";

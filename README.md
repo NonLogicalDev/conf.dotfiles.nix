@@ -36,7 +36,7 @@ The Darwin scaffold is retained for future system management; it is not the acti
 
 [nl-mod-shell](modules/home/nl-mod-shell/default.nix) configures Bash, Fish, Zsh and their shared environment. It includes Atuin, bat, direnv, eza, fzf, less, mise, vivid and zoxide.
 
-The shell module and [nl-cli-git-unmanaged](modules/home/nl-cli-git-unmanaged/default.nix) import [nl-unmanaged](modules/home/nl-unmanaged/default.nix) to keep shell and Git files editable.
+The shell module and [nl-mod-scm](modules/home/nl-mod-scm/default.nix) import [nl-unmanaged](modules/home/nl-unmanaged/default.nix) to keep shell and Git files editable.
 
 Import [nl-cli-just-global](modules/home/nl-cli-just-global/README.md) separately to define commands under `programs.nl-global-just`.
 
@@ -51,7 +51,30 @@ Each profile sets `home.stateVersion` and `programs.home-manager.enable` and sel
 | [nl-suite-env-extra](modules/home/nl-suite-env-extra.nix) | tmux and Zellij |
 | [nl-suite-graphical](modules/home/nl-suite-graphical.nix) | Fonts and WezTerm |
 
-Set `nl-scm-identity.name` and `nl-scm-identity.email` for Git or Jujutsu. Jujutsu also uses `nl-scm-identity.slug` for bookmark namespaces. The [Bazzite profile](hosts/nonlogicals-bazzite/users/nonlogical/home-configuration.nix) disables `nl-suite-env-base.shell.fzfTab.enableNativeModule` for the system Zsh.
+The [Bazzite profile](hosts/nonlogicals-bazzite/users/nonlogical/home-configuration.nix) disables `nl-suite-env-base.shell.fzfTab.enableNativeModule` for the system Zsh.
+
+## Source control
+
+Each component of [nl-mod-scm](modules/home/nl-mod-scm/default.nix) defaults to off. The base suite enables Git and the checkpoint helper. The dev suite enables Jujutsu. Sapling and Mercurial stay off until a profile enables them. A profile can override any switch.
+
+```nix
+nl-mod-scm = {
+  identity = {
+    name = "Test User";
+    email = "testuser@example.test";
+    slug = "testuser";
+  };
+  vcs-git.enable = true;
+  vcs-jujutsu.enable = true;
+  vcs-mercurial.enable = false;
+  vcs-sapling.enable = false;
+  vcs-checkpoint-msg.enable = true;
+};
+```
+
+The version control systems share the author name and email. Jujutsu also uses the slug for its bookmark namespace.
+
+To add a system, define its enable option and settings in a `vcs-<name>` module and import it in `nl-mod-scm/default.nix`.
 
 ## Integration Harnesses
 

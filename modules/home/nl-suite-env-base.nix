@@ -1,11 +1,12 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 
 {
   imports = with inputs.self.homeModules; [
-    nl-cli-vcs-checkpoint-msg
-    nl-cli-git-unmanaged
+    nl-mod-scm
     nl-mod-shell
   ];
 
+  nl-mod-scm.vcs-git.enable = lib.mkDefault true;
+  nl-mod-scm.vcs-checkpoint-msg.enable = lib.mkDefault true;
   programs.btop.enable = true;
 }

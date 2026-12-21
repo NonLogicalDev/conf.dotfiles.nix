@@ -29,20 +29,42 @@ let
     name = "Test User";
     email = "testuser@example.test";
   };
-  base = profile homeModules.nl-suite-env-base { nl-scm-identity = identity; };
+  base = profile homeModules.nl-suite-env-base { nl-mod-scm.identity = identity; };
   dev = profile homeModules.nl-suite-env-dev {
-    nl-scm-identity = mergeAttrsList [
+    nl-mod-scm.identity = mergeAttrsList [
       identity
       { slug = "testuser"; }
     ];
   };
   extra = profile homeModules.nl-suite-env-extra { };
+  optionalVcs = profile homeModules.nl-mod-scm {
+    nl-mod-scm = {
+      inherit identity;
+      vcs-mercurial.enable = true;
+      vcs-sapling.enable = true;
+    };
+  };
+  overridden = profile {
+    imports = with homeModules; [
+      nl-suite-env-base
+      nl-suite-env-dev
+    ];
+  } {
+    nl-mod-scm = {
+      vcs-git.enable = false;
+      vcs-jujutsu.enable = false;
+      vcs-checkpoint-msg.enable = false;
+    };
+  };
   check =
     cfg: baseEnabled: devEnabled: extraEnabled:
     let
       p = cfg.programs;
     in
-    assert (p ? nl-unmanaged) == baseEnabled;
+    assert (p.nl-unmanaged.git.enable or false) == baseEnabled;
+    assert (builtins.elem "vcs-checkpoint-msg" (map (pkg: pkg.name) cfg.home.packages)) == baseEnabled;
+    assert !p.mercurial.enable;
+    assert !p.sapling.enable;
     assert p.git.enable == baseEnabled;
     assert p.bash.enable == baseEnabled;
     assert p.fish.enable == baseEnabled;
@@ -70,4 +92,20 @@ in
   base = check base true false false;
   dev = check dev false true false;
   extra = check extra false false true;
+  optionalVcs =
+    assert !optionalVcs.programs.git.enable;
+    assert !optionalVcs.programs.jujutsu.enable;
+    assert builtins.all (name:
+      let
+        program = optionalVcs.programs.${name};
+      in
+      program.enable && program.iniContent.ui.username == "${identity.name} <${identity.email}>"
+    ) [ "mercurial" "sapling" ];
+    optionalVcs.home.activationPackage.drvPath;
+  scmDisabled =
+    assert !overridden.programs.git.enable;
+    assert !overridden.programs.nl-unmanaged.git.enable;
+    assert !overridden.programs.jujutsu.enable;
+    assert !(builtins.elem "vcs-checkpoint-msg" (map (pkg: pkg.name) overridden.home.packages));
+    overridden.home.activationPackage.drvPath;
 }

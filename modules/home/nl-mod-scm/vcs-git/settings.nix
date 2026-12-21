@@ -1,16 +1,12 @@
 {
-  config,
+  identity,
   lib,
   pkgs,
 }:
 
-let
-  scmIdentity = config.nl-scm-identity;
-in
 {
   user = {
-    name = scmIdentity.name;
-    email = scmIdentity.email;
+    inherit (identity) name email;
   };
 
   credential."https://gist.github.com".helper = [

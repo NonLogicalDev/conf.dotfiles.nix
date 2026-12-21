@@ -1,8 +1,10 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 
 {
   imports = with inputs.self.homeModules; [
-    nl-cli-jujutsu
+    nl-mod-scm
     nl-cli-neovim
   ];
+
+  nl-mod-scm.vcs-jujutsu.enable = lib.mkDefault true;
 }
