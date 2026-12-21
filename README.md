@@ -74,7 +74,7 @@ nl-mod-scm = {
 
 The version control systems share the author name and email. Jujutsu also uses the slug for its bookmark namespace.
 
-To add a system, define its enable option and settings in a `vcs-<name>` module and import it in `nl-mod-scm/default.nix`.
+To add a system, define its enable option and settings in `nl-mod-scm/vcs-<name>/default.nix` and import the directory in `nl-mod-scm/default.nix`.
 
 ## Integration Harnesses
 

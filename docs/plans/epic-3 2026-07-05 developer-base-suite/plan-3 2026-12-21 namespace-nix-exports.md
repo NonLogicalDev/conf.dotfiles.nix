@@ -22,6 +22,7 @@ Use `nl-` for Home Manager modules, library namespaces, the command collection a
 - R9 | rule | human | chat-5e1cbae3c193 | Consolidate source control in `nl-mod-scm`. Define the shared identity in `default.nix` and allow profiles to select `vcs-git` and `vcs-jujutsu` independently.
 - A1 | assumption | agent | chat-5e1cbae3c193 | Give `vcs-checkpoint-msg` its own switch and preserve the suite defaults.
 - R10 | rule | human | chat-5e1cbae3c193 | Keep source control extensible. Add Sapling and Mercurial as optional modules, disabled by default.
+- R11 | rule | human | chat-5e1cbae3c193 | Give each version control system a directory. Define the checkpoint helper directly in `nl-mod-scm/default.nix`.
 
 ## Verification
 
@@ -40,3 +41,5 @@ All 20 extracted modules evaluated independently. The three profiles kept their 
 After shell consolidation, all 11 remaining application and shared modules evaluated independently. The suite assertions, Linux flake check, Global Just tests and both Linux builds passed. Only the position of atuin-server-tools changed in the three package lists. The generated Linux home files differed only in store paths for man pages and fontconfig.
 
 The btop move preserved all profile derivations. The SCM checks covered all 32 switch combinations and verified both optional tools’ generated author settings. The Linux flake check, suite evaluations and both Linux builds passed. The profiles kept the same package selection and Git and Jujutsu settings. Package ordering changed store paths. The generated Linux home files matched after normalizing those paths.
+
+After moving the checkpoint helper into the shared module, all 32 switch combinations passed again. Only the helper changed position in the three package lists. Both Linux builds passed, and their generated home files and activation scripts matched after normalizing store paths.

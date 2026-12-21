@@ -32,6 +32,7 @@ Use Blueprint's folders by what they produce:
 - Under `modules/home/`, use `nl-cli-<name>` for terminal programs, `nl-app-<name>` for graphical apps and `nl-mod-<name>` for shared settings such as fonts and shells.
 - Keep utilities that form the shared shell environment in `nl-mod-shell/`. Use `nl-cli-*` for standalone terminal apps with custom settings. Enable apps that use their defaults directly in the suite.
 - Give every `nl-mod-*` module a directory with a `default.nix` entry point. For CLI and graphical apps, use a single `.nix` file unless the app needs companion files.
+- Give each version control system a `nl-mod-scm/vcs-<name>/default.nix` entry point. Keep the shared identity and checkpoint helper in `nl-mod-scm/default.nix`.
 - Each `nl-suite-<name>.nix` selects modules from `inputs.self.homeModules`. Keep program settings and dependencies in the modules that use them.
 - `modules/darwin/`, `modules/nixos/`, and `modules/system-manager/` contain shared system modules.
 - `hosts/<host>/` contains host-specific system facts.

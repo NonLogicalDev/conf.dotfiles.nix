@@ -1,12 +1,17 @@
-{ lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
-    ./vcs-checkpoint-msg.nix
     ./vcs-git
     ./vcs-jujutsu
-    ./vcs-mercurial.nix
-    ./vcs-sapling.nix
+    ./vcs-mercurial
+    ./vcs-sapling
   ];
 
   options.nl-mod-scm.identity = {
@@ -24,5 +29,11 @@
       type = lib.types.strMatching "[A-Za-z0-9._-]+";
       description = "Short identifier for personal namespaces such as Jujutsu bookmarks.";
     };
+  };
+
+  options.nl-mod-scm.vcs-checkpoint-msg.enable = lib.mkEnableOption "the vcs-checkpoint-msg command";
+
+  config = lib.mkIf config.nl-mod-scm.vcs-checkpoint-msg.enable {
+    home.packages = [ inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.vcs-checkpoint-msg ];
   };
 }
