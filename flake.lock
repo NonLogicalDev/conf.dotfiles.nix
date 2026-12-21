@@ -46,6 +46,22 @@
         "type": "github"
       }
     },
+    "conf-agents": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797721233,
+        "narHash": "sha256-tsHYYoSUFz/eyrvqO7sDld1pWciScQBc0jZw6whU43U=",
+        "owner": "NonLogicalDev",
+        "repo": "conf.agents",
+        "rev": "f6cfdfecf2c98e937e25e21b6a3196fd25eb14a0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NonLogicalDev",
+        "repo": "conf.agents",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -275,6 +291,7 @@
       "inputs": {
         "agentbld": "agentbld",
         "blueprint": "blueprint",
+        "conf-agents": "conf-agents",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",

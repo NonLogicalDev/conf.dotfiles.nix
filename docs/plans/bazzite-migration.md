@@ -24,7 +24,19 @@ Check the registration with `codium --list-extensions --show-versions | grep '^e
 
 ## Agent skill preview
 
-The [Bazzite agentbld module](../../hosts/nonlogicals-bazzite/users/nonlogical/home/agentbld.nix) reads the local `conf.agents/sections` checkout on activation. It renders the Codex skillset plugin and OpenCode standalone skills under `$XDG_STATE_HOME/agentbld-preview/latest`. The live agentbld state directory and installed skills remain under standalone CLI control.
+The [Bazzite agentbld module](../../hosts/nonlogicals-bazzite/users/nonlogical/home/agentbld.nix) uses the `sections/` directory from [conf.agents](https://github.com/NonLogicalDev/conf.agents). The `conf-agents` input is a non-flake repository pinned in `flake.lock`. Run `nix flake update conf-agents` to refresh the pin.
+
+To test a sibling checkout for one build, run this from the root of `conf.dotfiles.nix`.
+
+```bash
+home-manager build --flake '.#nonlogical@nonlogicals-bazzite' \
+  --override-input conf-agents "git+file://$(realpath ../conf.agents)" \
+  --no-write-lock-file
+```
+
+The override includes edits to tracked files. Stage new files in `conf.agents` before building. The next ordinary build uses the pinned revision again.
+
+Home Manager captures the sections at build time. Activation renders the Codex skillset plugin and OpenCode standalone skills under `$XDG_STATE_HOME/agentbld-preview/latest`. The standalone CLI still manages the live skills.
 
 Personal sections use the ordinary list order in `configurations.default`. A work module can append its own directory with `programs.agentbld.configurations.default.sectionsDirs = lib.mkOrder 1200 [ ./sections ];`. Both tools receive the combined sources.
 

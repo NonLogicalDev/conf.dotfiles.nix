@@ -7,9 +7,7 @@
     enable = true;
 
     configurations.default = {
-      sectionsDirs = [
-        "${config.home.homeDirectory}/Projects/remote/github.com/NonLogicalDev/conf.agents/sections"
-      ];
+      sectionsDirs = [ "${inputs.conf-agents}/sections" ];
 
       profiles.default = {
         modes.codex.plugin = "skills";

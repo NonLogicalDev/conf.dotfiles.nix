@@ -13,6 +13,11 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    conf-agents = {
+      url = "github:NonLogicalDev/conf.agents";
+      flake = false;
+    };
+
     agentbld.url = "github:NonLogicalDev/tool.agentbld/v0.2.0";
     agentbld.inputs.nixpkgs.follows = "nixpkgs";
     agentbld.inputs.home-manager.follows = "home-manager";
