@@ -25,7 +25,7 @@ in
     };
 
     activations = [
-      { configuration = "default"; sync = true; }
+      { configuration = "default"; }
     ];
   };
 }
