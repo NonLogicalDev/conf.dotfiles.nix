@@ -147,6 +147,8 @@ in
   programs.atuin = {
     enable = true;
     enableZshIntegration = true;
+    enableFishIntegration = true;
+    enableBashIntegration = false;
 
     settings = {
       # Preserve the behavioral fact that Atuin syncs against a local server.

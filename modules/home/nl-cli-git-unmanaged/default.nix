@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -15,6 +16,11 @@ let
   stgitAliases = import ./aliases-stgit.nix { inherit lib pkgs; };
 in
 {
+  imports = with inputs.self.homeModules; [
+    nl-scm-identity
+    nl-unmanaged
+  ];
+
   # Keep command dependencies beside the aliases/config that call them. `gh`
   # backs one credential helper, while `stgit` backs the patch-stack aliases in
   # `alias` and `stgit.alias`.

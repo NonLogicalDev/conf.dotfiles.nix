@@ -3,8 +3,10 @@
 Import this Home Manager module and define one entry per command:
 
 ```nix
+{ inputs, ... }:
+
 {
-  imports = [ ./modules/home/nl-program-global-just ];
+  imports = [ inputs.self.homeModules.nl-cli-just-global ];
 
   programs.nl-global-just = {
     sjust.justfiles = [
@@ -31,7 +33,7 @@ Imported files remain outside the Nix store. Use `source_directory()` to locate 
 From the repository root:
 
 ```sh
-python3 modules/home/nl-program-global-just/tests/test_runtime.py
+python3 modules/home/nl-cli-just-global/tests/test_runtime.py
 nix flake check --no-build --no-write-lock-file path:.
 ```
 

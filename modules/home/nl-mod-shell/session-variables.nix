@@ -12,13 +12,11 @@ pkgs.lib.mergeAttrsList [
     GREP_COLOR = "37;45";
     GREP_COLORS = "mt=37;45";
 
-    # Keep shells and CLI tools on UTF-8. This is host-user profile state, not zsh
-    # behavior, so it lives in the parent shell suite.
+    # Keep shells and CLI tools on UTF-8.
     LANG = "en_US.UTF-8";
     LC_ALL = "en_US.UTF-8";
 
-    # Default pager for programs that honor PAGER. Pager behavior/options are
-    # configured in `programs.less` in the parent shell module.
+    # The nl-cli-less module configures the pager.
     PAGER = "less";
 
     TERM_ITALICS = "true";

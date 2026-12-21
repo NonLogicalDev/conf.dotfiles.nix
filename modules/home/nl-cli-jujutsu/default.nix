@@ -1,11 +1,12 @@
 {
   config,
+  inputs,
   pkgs,
   ...
 }:
 
 let
-  # The suite derives personal bookmark namespaces from a neutral SCM slug.
+  # Jujutsu derives personal bookmark namespaces from a neutral SCM slug.
   # This keeps immutable bookmark policy reusable across machines/users while
   # still protecting the current user's remote namespace by default.
   scmIdentity = config.nl-scm-identity;
@@ -18,6 +19,7 @@ in
   # colors, and revsets; sibling files own aliases, log formatting, and
   # templates because those maps are dense enough to deserve focused comments.
   imports = [
+    inputs.self.homeModules.nl-scm-identity
     ./aliases.nix
     ./log.nix
     ./templates.nix

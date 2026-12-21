@@ -15,6 +15,7 @@ Use `nl-` for Home Manager modules, library namespaces, the command collection a
 - C1 | condition | external | chat-5e1cbae3c193 | The [project rules](../../../AGENTS.md) require Blueprint and a flake check for changes to Nix files.
 - R3 | rule | human | chat-5e1cbae3c193 | The follow-up removes the shared bootstrap module. The base suite imports the shell and Git integrations directly. Profiles retain their Home Manager settings.
 - R4 | rule | human | chat-5e1cbae3c193 | Use `with inputs.self.homeModules;` on the profile import lists as requested in the follow-up.
+- R5 | rule | human | chat-5e1cbae3c193 | Each suite selects modules in a single file. Use `nl-cli-*` for terminal programs including Git, Global Just and tmux. Use `nl-app-*` for graphical apps. Group the shells in `nl-mod-shell`. The shell and Git modules now own the imports from R3.
 
 ## Verification
 
@@ -27,3 +28,5 @@ The x86_64-linux flake check and both Linux profile builds passed. All three env
 - The macOS profile evaluated with the same file targets and session variables. The command package name and its store path in Git aliases changed. No Darwin build or activation was performed.
 
 After the bootstrap module was removed and the imports simplified, all three profiles evaluated to their previous activation derivations. The Linux builds, standalone suite evaluations and flake check passed.
+
+All 20 extracted modules evaluated independently. The three profiles kept their activation derivations and both Linux builds produced identical store paths. The Linux flake check and Global Just shell tests passed.

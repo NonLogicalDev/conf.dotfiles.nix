@@ -24,8 +24,9 @@ The Darwin scaffold is retained for future system management; it is not the acti
 ## Layout
 
 - Use `packages/nl-<category>-<name>` for collections and artifacts. Keep the command name for packages that provide one executable, such as `opn` and `vcs-checkpoint-msg`.
-- Use `modules/home/nl-<name>` for integrations and `modules/home/nl-suite-<name>` for suites. Use a single `.nix` file or a directory with `default.nix` when there are companion files.
-- Group related entries by name. For example, `nl-suite-env-base/shell/` contains `sh-bash`, `sh-fish` and `sh-zsh`.
+- Under `modules/home/`, use `nl-cli-<name>` for terminal programs, `nl-app-<name>` for graphical apps and `nl-mod-<name>` for shared settings such as fonts and shells.
+- Use a single `.nix` file unless a module needs companion files. Keep those files beside its `default.nix`.
+- Each `nl-suite-<name>.nix` selects modules from `inputs.self.homeModules`. Keep program settings and dependencies in the modules that use them.
 - `modules/darwin/`, `modules/nixos/`, and `modules/system-manager/` contain shared system modules.
 - `hosts/<host>/` contains host-specific system facts.
 - `hosts/<host>/users/<username>/home-configuration.nix` contains the per-user Home Manager enablement choices for that host.
@@ -33,7 +34,9 @@ The Darwin scaffold is retained for future system management; it is not the acti
 - `hosts/<host>/users/<username>/home/<program>/default.nix` contains per-app user config when the app needs sibling files.
 - `lib/` contains Nix-native helper functions and data that do not produce artifacts by themselves.
 
-[nl-suite-env-base](modules/home/nl-suite-env-base/default.nix) imports [nl-unmanaged](modules/home/nl-unmanaged/default.nix). Enable its Bash, Fish, Git and Zsh integrations independently through `programs.nl-unmanaged.<program>.enable`. The [nl-program-global-just](modules/home/nl-program-global-just/README.md) module defines `programs.nl-global-just`.
+[nl-mod-shell](modules/home/nl-mod-shell/default.nix) groups Bash, Fish, Zsh and their shared session settings. It and [nl-cli-git-unmanaged](modules/home/nl-cli-git-unmanaged/default.nix) import [nl-unmanaged](modules/home/nl-unmanaged/default.nix) to keep shell and Git files editable.
+
+Import [nl-cli-just-global](modules/home/nl-cli-just-global/README.md) separately to define commands under `programs.nl-global-just`.
 
 ## Environment suites
 
@@ -41,10 +44,10 @@ Each profile sets `home.stateVersion` and `programs.home-manager.enable` and sel
 
 | Home Manager module | Tools |
 | --- | --- |
-| [nl-suite-env-base](modules/home/nl-suite-env-base/default.nix) | Bash, Fish, Zsh, shell utilities, Atuin, btop and Git |
-| [nl-suite-env-dev](modules/home/nl-suite-env-dev/default.nix) | Jujutsu, Neovim, direnv and mise |
-| [nl-suite-env-extra](modules/home/nl-suite-env-extra/default.nix) | tmux and Zellij |
-| [nl-suite-graphical](modules/home/nl-suite-graphical/default.nix) | Fonts and WezTerm |
+| [nl-suite-env-base](modules/home/nl-suite-env-base.nix) | Bash, Fish, Zsh, shell utilities, Atuin, btop and Git |
+| [nl-suite-env-dev](modules/home/nl-suite-env-dev.nix) | Jujutsu, Neovim, direnv and mise |
+| [nl-suite-env-extra](modules/home/nl-suite-env-extra.nix) | tmux and Zellij |
+| [nl-suite-graphical](modules/home/nl-suite-graphical.nix) | Fonts and WezTerm |
 
 Set `nl-scm-identity.name` and `nl-scm-identity.email` for Git or Jujutsu. Jujutsu also uses `nl-scm-identity.slug` for bookmark namespaces. The [Bazzite profile](hosts/nonlogicals-bazzite/users/nonlogical/home-configuration.nix) disables `nl-suite-env-base.shell.fzfTab.enableNativeModule` for the system Zsh.
 

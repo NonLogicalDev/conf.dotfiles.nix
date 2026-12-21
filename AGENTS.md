@@ -29,8 +29,9 @@ Read this file before editing the repo. This project manages user and system pro
 Use Blueprint's folders by what they produce:
 
 - Use `packages/nl-<category>-<name>` for collections and artifacts. Keep the command name for packages that provide one executable, such as `opn` and `vcs-checkpoint-msg`.
-- Use `modules/home/nl-<name>` for integrations and `modules/home/nl-suite-<name>` for suites. Use a single `.nix` file or a directory with `default.nix` when there are companion files.
-- Group related entries by name. For example, `nl-suite-env-base/shell/` contains `sh-bash`, `sh-fish` and `sh-zsh`.
+- Under `modules/home/`, use `nl-cli-<name>` for terminal programs, `nl-app-<name>` for graphical apps and `nl-mod-<name>` for shared settings such as fonts and shells.
+- Use a single `.nix` file unless a module needs companion files. Keep those files beside its `default.nix`.
+- Each `nl-suite-<name>.nix` selects modules from `inputs.self.homeModules`. Keep program settings and dependencies in the modules that use them.
 - `modules/darwin/`, `modules/nixos/`, and `modules/system-manager/` contain shared system modules.
 - `hosts/<host>/` contains host-specific system facts.
 - `hosts/<host>/users/<username>/home-configuration.nix` contains the per-user Home Manager enablement choices for that host.
