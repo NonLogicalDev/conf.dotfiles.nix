@@ -21,3 +21,11 @@ The login policy is applied separately after the user profile is built and activ
 The [Bazzite VSCodium module](../../hosts/nonlogicals-bazzite/users/nonlogical/home/vscodium.nix) registers [Exact Contract](../../packages/nl-editor-exact-contract-vsix.nix) through the native editor's CLI on activation when the pinned version is missing. VSCodium keeps its extension index and all other extensions. The VSIX comes from Expo's [exact2-final release](https://github.com/expo/exact/tree/exact2-final/editors/vscode). The optional Contract compiler and TypeScript content mapper are outside this configuration.
 
 Check the registration with `codium --list-extensions --show-versions | grep '^exact.exact-contract@'`. To remove it permanently, remove the activation step before running `codium --uninstall-extension exact.exact-contract`. Rolling back the profile alone leaves the registered extension in place.
+
+## Agent skill preview
+
+The [Bazzite agentbld module](../../hosts/nonlogicals-bazzite/users/nonlogical/home/agentbld.nix) reads the local `conf.agents/sections` checkout on activation. It renders the Codex skillset plugin and OpenCode standalone skills under `$XDG_STATE_HOME/agentbld-preview/latest`. The live agentbld state directory and installed skills remain under standalone CLI control.
+
+Personal sections use the ordinary list order in `configurations.default`. A work module can append its own directory with `programs.agentbld.configurations.default.sectionsDirs = lib.mkOrder 1200 [ ./sections ];`. Both tools receive the combined sources.
+
+The prototype matched all 85 Codex skill files and 94 OpenCode skill files in an isolated installation. A temporary work module added its instructions to both tools without changing the personal preview.

@@ -5,6 +5,7 @@
     nl-suite-env-base
     nl-suite-env-dev
     nl-suite-env-extra
+    ./home/agentbld.nix
     ./home/vscodium.nix
     ./home/plasma.nix
     ./home/opencode.nix

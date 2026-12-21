@@ -1,5 +1,30 @@
 {
   "nodes": {
+    "agentbld": {
+      "inputs": {
+        "flake-parts": "flake-parts",
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797883530,
+        "narHash": "sha256-oBJe49jCb5yPpgpp4CeucQuy9n3sr9fyv+c8tVwf8QA=",
+        "owner": "NonLogicalDev",
+        "repo": "tool.agentbld",
+        "rev": "9886278e07b4b268f9d1d40120ee7c833afa06ef",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NonLogicalDev",
+        "ref": "v0.2.0",
+        "repo": "tool.agentbld",
+        "type": "github"
+      }
+    },
     "blueprint": {
       "inputs": {
         "nixpkgs": [
@@ -40,6 +65,27 @@
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
+          "agentbld",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793576659,
+        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_2": {
+      "inputs": {
+        "nixpkgs-lib": [
           "nixvim",
           "nixpkgs"
         ]
@@ -58,7 +104,7 @@
         "type": "github"
       }
     },
-    "flake-parts_2": {
+    "flake-parts_3": {
       "inputs": {
         "nixpkgs-lib": [
           "system-manager",
@@ -177,7 +223,7 @@
     },
     "nixvim": {
       "inputs": {
-        "flake-parts": "flake-parts",
+        "flake-parts": "flake-parts_2",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -227,6 +273,7 @@
     },
     "root": {
       "inputs": {
+        "agentbld": "agentbld",
         "blueprint": "blueprint",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
@@ -310,7 +357,7 @@
           "system-manager",
           "flake-compat"
         ],
-        "flake-parts": "flake-parts_2",
+        "flake-parts": "flake-parts_3",
         "nixpkgs": [
           "system-manager",
           "nixpkgs"
