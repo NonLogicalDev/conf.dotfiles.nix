@@ -44,6 +44,19 @@ let
       vcs-sapling.enable = true;
     };
   };
+  checkpoints = profile homeModules.nl-mod-scm {
+    nl-mod-scm = {
+      identity = mergeAttrsList [
+        identity
+        { slug = "testuser"; }
+      ];
+      vcs-git.enable = true;
+      vcs-jujutsu.enable = true;
+      vcs-mercurial.enable = true;
+      vcs-sapling.enable = true;
+      vcs-checkpoint-msg.enable = true;
+    };
+  };
   overridden = profile {
     imports = with homeModules; [
       nl-suite-env-base
@@ -92,6 +105,15 @@ in
   base = check base true false false;
   dev = check dev false true false;
   extra = check extra false false true;
+  checkpoints =
+    assert pkgs.lib.hasInfix "checkpoint =" checkpoints.xdg.configFile."git/config".text;
+    assert checkpoints.programs.jujutsu.settings.aliases ? checkpoint;
+    assert checkpoints.programs.mercurial.aliases ? checkpoint;
+    assert checkpoints.programs.sapling.aliases ? checkpoint;
+    assert !(dev.programs.jujutsu.settings.aliases ? checkpoint);
+    assert !(optionalVcs.programs.mercurial.aliases ? checkpoint);
+    assert !(optionalVcs.programs.sapling.aliases ? checkpoint);
+    checkpoints.home.activationPackage.drvPath;
   optionalVcs =
     assert !optionalVcs.programs.git.enable;
     assert !optionalVcs.programs.jujutsu.enable;

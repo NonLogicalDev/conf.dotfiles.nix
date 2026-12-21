@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.nl-mod-scm;
@@ -8,6 +8,10 @@ in
 
   config.programs.sapling = lib.mkIf cfg.vcs-sapling.enable {
     enable = true;
+    aliases = import ./cfg-aliases.nix {
+      inherit lib pkgs;
+      checkpoint = cfg.vcs-checkpoint-msg.enable;
+    };
     userName = cfg.identity.name;
     userEmail = cfg.identity.email;
   };

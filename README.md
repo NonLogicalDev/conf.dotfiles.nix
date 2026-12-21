@@ -76,6 +76,14 @@ The version control systems share the author name and email. Jujutsu also uses t
 
 To add a system, define its enable option and settings in `nl-mod-scm/vcs-<name>/default.nix` and import the directory in `nl-mod-scm/default.nix`.
 
+### Checkpoints
+
+With `vcs-checkpoint-msg` enabled, each selected tool provides `checkpoint`. Run `git checkpoint`, `jj checkpoint`, `hg checkpoint` or `sl checkpoint` to save the whole working tree locally. Git rebuilds the index, including partially staged files. Jujutsu starts a new working copy. Mercurial and Sapling include additions and deletions.
+
+Use a quoted note such as `git checkpoint "before refactoring"` or omit it for a timestamp. The role defaults to `manual`. Use `--role agent` to change it.
+
+Each VCS keeps its checkpoint script in `lib/aliases/checkpoint.bash`. Keep native aliases in Nix. For shell aliases, map a shorthand to a full command name in `cfg-*.nix`. For example, `jj sqp` runs `jj-aliases.sh squash_into_parent`, which calls `cmd_squash_into_parent`. Git and StGit use the same pattern in `git-aliases.sh` and `stg-aliases.sh`.
+
 ## Integration Harnesses
 
 - `integration/test-suite/` contains a container integration harness that

@@ -1,3 +1,12 @@
+{ lib, pkgs, checkpoint }:
+
+let
+  inherit (import ./lib { inherit lib pkgs; }) gitAliasBashFile;
+  gitAlias = command: gitAliasBashFile {
+    file = ./lib/aliases/git-aliases.sh;
+    args = [ command ];
+  };
+in
 {
   # Tiny muscle-memory shorthands. These are intentionally boring and mirror
   # common Git subcommands rather than inventing new behavior.
@@ -8,14 +17,14 @@
 
   # Local-stack log views. Most of these focus on first-parent history because
   # the daily review habit is "what changed on my branch since upstream?"
-  l = "!git log -n 10 --first-parent --pretty=nice-cons $(git upstream)..HEAD";
+  l = gitAlias "show_local_commits";
   lg = "log -n 10 --first-parent --pretty=nice";
   lgr = "lg --reverse";
   lgf = "log -n 10 --first-parent --pretty=nice-sep --name-status";
   lgg = "log -n 10 --graph --pretty=nice-cons";
-  lgt = ''!git lg --pretty=nice-cols --color | column -t -s "::"'';
-  lgu = "!git lg -n 100 $(git upstream)..HEAD";
-  lguu = "!git lg -n 100 HEAD..$(git upstream)";
+  lgt = gitAlias "show_commit_table";
+  lgu = gitAlias "show_commits_ahead";
+  lguu = gitAlias "show_commits_behind";
 
   # Pull/merge aliases encode the preferred safe defaults: rebase local work or
   # fast-forward only; do not accidentally create merge commits while syncing.
@@ -28,7 +37,7 @@
   st = "status -s";
   stu = "status -su";
   ls = "ls-files --exclude-standard";
-  stat = "!git --no-pager show --numstat --shortstat --format=";
+  stat = gitAlias "show_change_statistics";
 
   # Diff aliases keep cached/staged diff muscle memory available under several
   # names accumulated over time.
@@ -39,6 +48,7 @@
 
   # Commit and rebase shorthands. `ca` is intentionally no-edit because the
   # common use is "fold this small fix into the current commit".
+  checkpoint = lib.mkIf checkpoint (gitAliasBashFile { file = ./lib/aliases/checkpoint.bash; });
   c = "commit";
   cm = "commit -m";
   ca = "commit --amend --no-edit";
@@ -48,7 +58,7 @@
   rbe = "rebase --edit";
   rbc = "rebase --continue";
   rbi = "rebase -i";
-  rbu = "!git rebase $(git upstream)";
+  rbu = gitAlias "rebase_onto_upstream";
 
   cp = "cherry-pick";
 
@@ -59,7 +69,7 @@
 
   # Assume-unchanged helpers are for noisy local files that should not appear
   # in every status. `ls-untracked` lists files currently hidden this way.
-  ls-untracked = ''!git ls-files -v | grep "^[[:lower:]]" | perl -pe "s/^\\\\w+\\\\s+//"'';
+  ls-untracked = gitAlias "list_assumed_unchanged_files";
   untrack = "update-index --assume-unchanged";
   track = "update-index --no-assume-unchanged";
 
@@ -73,37 +83,37 @@
 
   # `upstream` is used by the log and rebase aliases above. It defaults to HEAD
   # but accepts another ref when a script needs to query a different branch.
-  upstream = "!f() { git rev-parse --abbrev-ref \${1:-HEAD}@{upstream}; }; f";
+  upstream = gitAlias "show_upstream";
 
   # Run commands from the repository root. This keeps fzf-selected paths and
   # helper scripts stable when invoked from nested directories.
-  run = ''!f() { cd "`git root`"; "$@"; }; f'';
+  run = gitAlias "run_from_repository_root";
 
   # Interactive staging/reset/restore. These deliberately use porcelain output
   # plus fzf instead of a larger TUI so they remain small and scriptable.
-  addi = "!git status -u --porcelain | fzf -m | cut -c 3- | xargs git run git add";
-  reseti = "!git status -u --porcelain | fzf -m | cut -c 3- | xargs git run git reset --";
-  restorei = "!git status -u --porcelain | fzf -m | cut -c 3- | xargs git run git restore --";
+  addi = gitAlias "add_interactively";
+  reseti = gitAlias "reset_interactively";
+  restorei = gitAlias "restore_interactively";
 
   # Commit/file inspection helpers for review and conflict triage.
-  files = ''!git --no-pager show --format="" --name-status'';
-  files-ls = ''!git --no-pager show --format="" --name-only'';
-  conflicts = "!git --no-pager diff --name-status --diff-filter=U";
-  conflicts-ls = "!git --no-pager diff --name-only --diff-filter=U";
+  files = gitAlias "show_changed_files";
+  files-ls = gitAlias "list_changed_files";
+  conflicts = gitAlias "show_conflicts";
+  conflicts-ls = gitAlias "list_conflicted_files";
 
   # `q*` aliases are a personal compatibility layer over StGit. The Git module
   # installs `stgit` so these aliases work on a clean profile.
-  q = "!stg";
-  qinit = "!stg init";
-  qsd = "!stg sd";
-  qls = "!stg series";
-  qseries = "!stg series";
-  qapplied = "!stg series -A";
-  qnew = "!stg new";
-  qrefresh = "!stg refresh";
-  qedit = "!stg edit";
-  qrename = "!stg rename";
-  qpush = "!stg push";
-  qpop = "!stg pop";
-  qgoto = "!stg goto";
+  q = gitAlias "run_stgit";
+  qinit = gitAlias "initialize_stack";
+  qsd = gitAlias "show_stack_diff";
+  qls = gitAlias "list_stack_patches";
+  qseries = gitAlias "show_patch_series";
+  qapplied = gitAlias "list_applied_patches";
+  qnew = gitAlias "create_patch";
+  qrefresh = gitAlias "refresh_stack_patch";
+  qedit = gitAlias "edit_stack_patch";
+  qrename = gitAlias "rename_patch";
+  qpush = gitAlias "push_patch";
+  qpop = gitAlias "pop_patch";
+  qgoto = gitAlias "go_to_patch";
 }

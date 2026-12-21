@@ -11,13 +11,16 @@ let
   # Split Git into small files because the settings and alias maps are dense.
   # This file is the composition point: it decides what Git owns, while sibling
   # files explain individual behavior.
-  aliases = import ./aliases.nix;
-  ignorePatterns = import ./ignore-patterns.nix;
-  settings = import ./settings.nix {
+  aliases = import ./cfg-aliases.nix {
+    inherit lib pkgs;
+    checkpoint = cfg.vcs-checkpoint-msg.enable;
+  };
+  ignorePatterns = import ./cfg-ignore-patterns.nix;
+  settings = import ./cfg-settings.nix {
     inherit lib pkgs;
     inherit (cfg) identity;
   };
-  stgitAliases = import ./aliases-stgit.nix { inherit lib pkgs; };
+  stgitAliases = import ./cfg-aliases-stgit.nix { inherit lib pkgs; };
 in
 {
   imports = [ inputs.self.homeModules.nl-unmanaged ];

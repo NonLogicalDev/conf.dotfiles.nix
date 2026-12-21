@@ -1,5 +1,3 @@
-{ ... }:
-
 {
   # Template aliases are jj's display/config language. Most of these are small
   # helpers used by the custom log template and push bookmark naming.

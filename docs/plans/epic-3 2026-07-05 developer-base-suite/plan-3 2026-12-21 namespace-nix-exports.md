@@ -23,6 +23,8 @@ Use `nl-` for Home Manager modules, library namespaces, the command collection a
 - A1 | assumption | agent | chat-5e1cbae3c193 | Give `vcs-checkpoint-msg` its own switch and preserve the suite defaults.
 - R10 | rule | human | chat-5e1cbae3c193 | Keep source control extensible. Add Sapling and Mercurial as optional modules, disabled by default.
 - R11 | rule | human | chat-5e1cbae3c193 | Give each version control system a directory. Define the checkpoint helper directly in `nl-mod-scm/default.nix`.
+- R12 | rule | human | chat-5e1cbae3c193 | Add checkpoint aliases for all four systems. Keep helpers local to each VCS and scripts under `lib/aliases/`. Use one script per tool for other Git, StGit and Jujutsu aliases. Name configuration fragments `cfg-*.nix`.
+- R13 | rule | human | chat-5e1cbae3c193 | Keep native aliases in Nix. Only shell aliases use the Bash libraries. Map short names in configuration to documented `cmd_<full_name>` functions and guard the call to `main` when sourcing the files.
 
 ## Verification
 
@@ -43,3 +45,5 @@ After shell consolidation, all 11 remaining application and shared modules evalu
 The btop move preserved all profile derivations. The SCM checks covered all 32 switch combinations and verified both optional tools’ generated author settings. The Linux flake check, suite evaluations and both Linux builds passed. The profiles kept the same package selection and Git and Jujutsu settings. Package ordering changed store paths. The generated Linux home files matched after normalizing those paths.
 
 After moving the checkpoint helper into the shared module, all 32 switch combinations passed again. Only the helper changed position in the three package lists. Both Linux builds passed, and their generated home files and activation scripts matched after normalizing store paths.
+
+The alias checks preserved 51 native aliases and resolved 56 shell aliases to documented functions. All four checkpoint commands passed in disposable repositories, including quoted notes, timestamps, subdirectories and empty trees. All 32 switch combinations, the suite evaluations, both Linux builds and the Linux flake check passed. The three profiles kept the same packages, file targets and session settings.

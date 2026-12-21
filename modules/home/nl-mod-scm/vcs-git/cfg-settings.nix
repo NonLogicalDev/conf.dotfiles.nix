@@ -25,7 +25,7 @@
   };
 
   pretty = {
-    # These formats back the log aliases in aliases.nix. They favor dense
+    # These formats back the log aliases in git-aliases.sh. They favor dense
     # one-screen review of local stacks over Git's default verbose log output.
     nice = "tformat:* %C(red)%h%Creset - %C(bold blue)<%an>%Creset %s%n    %C(green)(%ar / %cr)%C(yellow)%d%Creset";
     nice-extra = "tformat:%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an : %ae>%Creset";

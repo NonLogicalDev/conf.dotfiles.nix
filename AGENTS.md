@@ -33,6 +33,8 @@ Use Blueprint's folders by what they produce:
 - Keep utilities that form the shared shell environment in `nl-mod-shell/`. Use `nl-cli-*` for standalone terminal apps with custom settings. Enable apps that use their defaults directly in the suite.
 - Give every `nl-mod-*` module a directory with a `default.nix` entry point. For CLI and graphical apps, use a single `.nix` file unless the app needs companion files.
 - Give each version control system a `nl-mod-scm/vcs-<name>/default.nix` entry point. Keep the shared identity and checkpoint helper in `nl-mod-scm/default.nix`.
+- Name source control configuration fragments `cfg-*.nix`. Keep Bash alias builders in each VCS directory’s `lib/default.nix` and scripts in `lib/aliases/`.
+- Keep native aliases and shorthand mappings in Nix. For shell aliases, write a documented `cmd_<full_name>` function per command. Call `main` only when running the script directly so it can also be sourced.
 - Each `nl-suite-<name>.nix` selects modules from `inputs.self.homeModules`. Keep program settings and dependencies in the modules that use them.
 - `modules/darwin/`, `modules/nixos/`, and `modules/system-manager/` contain shared system modules.
 - `hosts/<host>/` contains host-specific system facts.

@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 
 let
-  inherit (import ./lib { inherit lib pkgs; }) jjAliasBashFile;
+  inherit (import ./lib { inherit lib pkgs; }) jjAlias;
 in
 
 {
@@ -47,11 +47,11 @@ in
 
       # Show the first bookmark reachable from the current change. Useful for
       # scripts or prompts that want one branch-ish name without full log noise.
-      bm = jjAliasBashFile { file = ./lib/aliases/bm.bash; };
+      bm = jjAlias "show_nearest_bookmark";
 
       # Show all bookmarks reachable from the current change. This is the
       # explicit version of `bm` when multiple labels may matter.
-      bma = jjAliasBashFile { file = ./lib/aliases/bma.bash; };
+      bma = jjAlias "list_nearest_bookmarks";
 
       # Bookmark overview for bookmarks owned by this identity. Includes root so
       # the graph has a stable anchor even when bookmarks are disconnected.

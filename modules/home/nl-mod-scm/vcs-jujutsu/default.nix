@@ -8,7 +8,6 @@
 let
   cfg = config.nl-mod-scm;
   inherit (cfg) identity;
-  args = { inherit lib pkgs; };
 
   # Jujutsu derives personal bookmark namespaces from a neutral SCM slug.
   # This keeps immutable bookmark policy reusable across machines/users while
@@ -20,9 +19,12 @@ in
   options.nl-mod-scm.vcs-jujutsu.enable = lib.mkEnableOption "Jujutsu with personal aliases and templates";
 
   config = lib.mkIf cfg.vcs-jujutsu.enable (lib.mkMerge [
-    (import ./aliases.nix args)
-    (import ./log.nix args)
-    (import ./templates.nix args)
+    (import ./cfg-aliases.nix {
+      inherit lib pkgs;
+      checkpoint = cfg.vcs-checkpoint-msg.enable;
+    })
+    (import ./cfg-log.nix { inherit lib pkgs; })
+    (import ./cfg-templates.nix)
     {
       # Jujutsu has a native Home Manager module that generates
       # `$XDG_CONFIG_HOME/jj/config.toml`. Keep the durable config there instead of
