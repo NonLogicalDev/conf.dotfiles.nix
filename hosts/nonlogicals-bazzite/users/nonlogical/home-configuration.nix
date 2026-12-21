@@ -1,18 +1,20 @@
 { inputs, pkgs, ... }:
 
 {
-  imports = [
-    inputs.self.homeModules.nl-core
-    inputs.self.homeModules.nl-suite-env-base
-    inputs.self.homeModules.nl-suite-env-dev
-    inputs.self.homeModules.nl-suite-env-extra
+  imports = with inputs.self.homeModules; [
+    nl-suite-env-base
+    nl-suite-env-dev
+    nl-suite-env-extra
     ./home/vscodium.nix
     ./home/plasma.nix
     ./home/opencode.nix
     ./home/tmux.nix
   ];
 
+  programs.home-manager.enable = true;
+
   home = {
+    stateVersion = "25.05";
     username = "nonlogical";
     homeDirectory = "/home/nonlogical";
   };

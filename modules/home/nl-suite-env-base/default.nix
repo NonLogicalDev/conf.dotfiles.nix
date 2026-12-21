@@ -3,6 +3,7 @@
 {
   imports = [
     ../nl-scm-identity.nix
+    ../nl-unmanaged
     ./atuin
     ./git
     ./shell

@@ -13,6 +13,8 @@ Use `nl-` for Home Manager modules, library namespaces, the command collection a
 - R1 | rule | human | chat-5e1cbae3c193 | The approved rename uses the nl prefix and programs.nl-unmanaged. The follow-up specifies sh-bash, sh-fish and sh-zsh for shell directories.
 - R2 | rule | human | chat-5e1cbae3c193 | The follow-up permits unprefixed package names for opn and vcs-checkpoint-msg. Keep these names so their commands continue to match their package names. This narrows the original package rename in R1.
 - C1 | condition | external | chat-5e1cbae3c193 | The [project rules](../../../AGENTS.md) require Blueprint and a flake check for changes to Nix files.
+- R3 | rule | human | chat-5e1cbae3c193 | The follow-up removes the shared bootstrap module. The base suite imports the shell and Git integrations directly. Profiles retain their Home Manager settings.
+- R4 | rule | human | chat-5e1cbae3c193 | Use `with inputs.self.homeModules;` on the profile import lists as requested in the follow-up.
 
 ## Verification
 
@@ -23,3 +25,5 @@ The x86_64-linux flake check and both Linux profile builds passed. All three env
 - Bazzite kept identical Home Manager file and package outputs. The activation script refers to the renamed VSIX and the new generation.
 - The integration profile kept its activation derivation.
 - The macOS profile evaluated with the same file targets and session variables. The command package name and its store path in Git aliases changed. No Darwin build or activation was performed.
+
+After the bootstrap module was removed and the imports simplified, all three profiles evaluated to their previous activation derivations. The Linux builds, standalone suite evaluations and flake check passed.

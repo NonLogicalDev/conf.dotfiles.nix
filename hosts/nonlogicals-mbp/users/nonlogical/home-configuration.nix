@@ -1,12 +1,11 @@
 { inputs, ... }:
 
 {
-  imports = [
-    inputs.self.homeModules.nl-core
-    inputs.self.homeModules.nl-suite-env-base
-    inputs.self.homeModules.nl-suite-env-dev
-    inputs.self.homeModules.nl-suite-env-extra
-    inputs.self.homeModules.nl-suite-graphical
+  imports = with inputs.self.homeModules; [
+    nl-suite-env-base
+    nl-suite-env-dev
+    nl-suite-env-extra
+    nl-suite-graphical
     ./home/local-tools.nix
     ./home/commands.nix
     ./home/terminals
@@ -14,6 +13,9 @@
     ./home/vifm
     ./home/vscode
   ];
+
+  home.stateVersion = "25.05";
+  programs.home-manager.enable = true;
 
   nl-scm-identity = {
     name = "Oleg Utkin";

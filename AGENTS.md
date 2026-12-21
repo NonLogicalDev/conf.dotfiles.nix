@@ -21,7 +21,7 @@ Read this file before editing the repo. This project manages user and system pro
 - Do not migrate real dotfiles before inventorying Dotter ownership and current behavior.
 - Treat existing dotfiles as behavioral source material, not as target structure. Prefer idiomatic Home Manager/Nix options and small companion files over exact copies, preserved ordering, or large literal config strings.
 - Keep shared modules free of personal host/user constants unless the value is genuinely shared.
-- Keep `modules/home/nl-core.nix` explicitly light during bootstrap. Do not add common packages there until inventory shows what should be owned.
+- Set `home.stateVersion` and `programs.home-manager.enable` in each host’s Home Manager profile. Each suite imports the modules it uses.
 - Do not create fake hosts. Add `hosts/<host>/configuration.nix`, `darwin-configuration.nix`, or `system-configuration.nix` only for real machines.
 
 ## Blueprint Layout

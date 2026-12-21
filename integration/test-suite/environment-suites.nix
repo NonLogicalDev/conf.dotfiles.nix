@@ -1,4 +1,4 @@
-# Evaluate each suite with core and no other environment suite.
+# Evaluate each environment suite independently.
 let
   flake = builtins.getFlake (toString ../..);
   inherit (flake.inputs.nixpkgs.lib) mergeAttrsList;
@@ -14,9 +14,10 @@ let
       inherit pkgs;
       extraSpecialArgs = { inherit inputs; };
       modules = [
-        homeModules.nl-core
         suite
         {
+          home.stateVersion = "25.05";
+          programs.home-manager.enable = true;
           home.username = "testuser";
           home.homeDirectory = "/home/testuser";
         }
@@ -41,6 +42,7 @@ let
     let
       p = cfg.programs;
     in
+    assert (p ? nl-unmanaged) == baseEnabled;
     assert p.git.enable == baseEnabled;
     assert p.bash.enable == baseEnabled;
     assert p.fish.enable == baseEnabled;

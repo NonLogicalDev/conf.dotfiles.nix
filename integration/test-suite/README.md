@@ -10,7 +10,6 @@ profile `testuser@integration-test-suite`. That profile lives at
 `hosts/integration-test-suite/users/testuser/home-configuration.nix` and
 imports the real flake modules:
 
-- `homeModules.nl-core`
 - `homeModules.nl-suite-env-base`
 - `homeModules.nl-suite-env-dev`
 - `homeModules.nl-suite-env-extra`

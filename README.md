@@ -33,11 +33,11 @@ The Darwin scaffold is retained for future system management; it is not the acti
 - `hosts/<host>/users/<username>/home/<program>/default.nix` contains per-app user config when the app needs sibling files.
 - `lib/` contains Nix-native helper functions and data that do not produce artifacts by themselves.
 
-[nl-core](modules/home/nl-core.nix) imports [nl-unmanaged](modules/home/nl-unmanaged/default.nix). Enable its Bash, Fish, Git and Zsh integrations independently through `programs.nl-unmanaged.<program>.enable`. The [nl-program-global-just](modules/home/nl-program-global-just/README.md) module defines `programs.nl-global-just`.
+[nl-suite-env-base](modules/home/nl-suite-env-base/default.nix) imports [nl-unmanaged](modules/home/nl-unmanaged/default.nix). Enable its Bash, Fish, Git and Zsh integrations independently through `programs.nl-unmanaged.<program>.enable`. The [nl-program-global-just](modules/home/nl-program-global-just/README.md) module defines `programs.nl-global-just`.
 
 ## Environment suites
 
-Import `homeModules.nl-core` and select the suites needed by the host. Each suite works independently.
+Each profile sets `home.stateVersion` and `programs.home-manager.enable` and selects its own suites.
 
 | Home Manager module | Tools |
 | --- | --- |
@@ -62,7 +62,7 @@ Set `nl-scm-identity.name` and `nl-scm-identity.email` for Git or Jujutsu. Jujut
 
 ## Bazzite Activation
 
-The `nonlogical@nonlogicals-bazzite` standalone Home Manager profile targets the existing x86_64 Linux Bazzite desktop. It imports `nl-core` and all three environment suites and manages the native RPM VSCodium preferences without installing another editor package.
+The `nonlogical@nonlogicals-bazzite` standalone Home Manager profile targets the existing x86_64 Linux Bazzite desktop. It imports all three environment suites and manages the native RPM VSCodium preferences without installing another editor package.
 
 Build and inspect the generated files first:
 
