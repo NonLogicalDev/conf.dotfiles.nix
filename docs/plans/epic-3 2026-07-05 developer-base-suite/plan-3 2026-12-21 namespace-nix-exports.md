@@ -18,6 +18,7 @@ Use `nl-` for Home Manager modules, library namespaces, the command collection a
 - R5 | rule | human | chat-5e1cbae3c193 | Each suite selects modules in a single file. Use `nl-cli-*` for terminal programs including Git, Global Just and tmux. Use `nl-app-*` for graphical apps. Group the shells in `nl-mod-shell`. The shell and Git modules now own the imports from R3.
 - R6 | rule | human | chat-5e1cbae3c193 | Every `nl-mod-*` export uses a directory with a `default.nix` entry point.
 - R7 | rule | human | chat-5e1cbae3c193 | Group shell utilities in `nl-mod-shell`, including Atuin, bat, direnv, eza, fzf, less, mise, vivid and zoxide. This moves direnv and mise from the dev suite to the base suite.
+- R8 | rule | human | chat-5e1cbae3c193 | Enable btop directly in the base suite because it uses the defaults.
 
 ## Verification
 
