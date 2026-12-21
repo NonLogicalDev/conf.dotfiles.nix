@@ -22,7 +22,7 @@ The [Bazzite VSCodium module](../../hosts/nonlogicals-bazzite/users/nonlogical/h
 
 Check the registration with `codium --list-extensions --show-versions | grep '^exact.exact-contract@'`. To remove it permanently, remove the activation step before running `codium --uninstall-extension exact.exact-contract`. Rolling back the profile alone leaves the registered extension in place.
 
-## Agent skill preview
+## Agent skill sync
 
 The [Bazzite agentbld module](../../hosts/nonlogicals-bazzite/users/nonlogical/home/agentbld.nix) uses the `sections/` directory from [conf.agents](https://github.com/NonLogicalDev/conf.agents). The `conf-agents` input is a non-flake repository pinned in `flake.lock`. Run `nix flake update conf-agents` to refresh the pin.
 
@@ -34,10 +34,10 @@ home-manager build --flake '.#nonlogical@nonlogicals-bazzite' \
   --no-write-lock-file
 ```
 
-The override includes edits to tracked files. Stage new files in `conf.agents` before building. The next ordinary build uses the pinned revision again.
+The override includes edits to tracked files. Stage new files in `conf.agents` before building. To activate the local checkout, replace `build` with `switch`. The next switch without the override syncs the pinned revision again.
 
-Home Manager captures the sections at build time. Activation renders the Codex skillset plugin and OpenCode standalone skills under `$XDG_STATE_HOME/agentbld-preview/latest`. The standalone CLI still manages the live skills.
+Home Manager captures the sections at build time. On activation, agentbld renders a generation under `~/.local/state/agentbld` and syncs the Codex skillset plugin and OpenCode standalone skills. The module uses the existing `/var/home` paths because agentbld identifies each destination by its absolute path.
 
 Personal sections use the ordinary list order in `configurations.default`. A work module can append its own directory with `programs.agentbld.configurations.default.sectionsDirs = lib.mkOrder 1200 [ ./sections ];`. Both tools receive the combined sources.
 
-The prototype matched all 85 Codex skill files and 94 OpenCode skill files in an isolated installation. A temporary work module added its instructions to both tools without changing the personal preview.
+The first live switch used the local checkout. All 85 Codex and 94 OpenCode skill files matched the generated files.

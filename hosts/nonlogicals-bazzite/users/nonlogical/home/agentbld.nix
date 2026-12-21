@@ -1,5 +1,9 @@
 { config, inputs, ... }:
 
+let
+  # agentbld identifies existing targets by their absolute paths on Bazzite.
+  home = "/var/home/${config.home.username}";
+in
 {
   imports = [ inputs.agentbld.homeModules.default ];
 
@@ -12,13 +16,16 @@
       profiles.default = {
         modes.codex.plugin = "skills";
         modes.opencode = { };
-        renderDir = "${config.xdg.stateHome}/agentbld-preview";
+
+        renderDir = "${home}/.local/state/agentbld";
+        codexDir = "${home}/.codex";
+        codexMarketplaceHome = "${home}/.agents/plugins";
+        opencodeDir = "${home}/.config/opencode";
       };
     };
 
-    # Preview both tools without changing the live generation or installed skills.
     activations = [
-      { configuration = "default"; sync = false; }
+      { configuration = "default"; sync = true; }
     ];
   };
 }
