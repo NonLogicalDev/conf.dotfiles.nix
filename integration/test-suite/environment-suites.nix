@@ -30,16 +30,13 @@ let
     email = "testuser@example.test";
   };
   base = profile homeModules.nl-suite-env-base { nl-mod-scm.identity = identity; };
-  dev = profile homeModules.nl-suite-env-dev {
-    nl-mod-scm.identity = mergeAttrsList [
-      identity
-      { slug = "testuser"; }
-    ];
-  };
+  dev = profile homeModules.nl-suite-env-dev { };
+  scm = profile homeModules.nl-mod-scm { nl-mod-scm.identity = identity; };
   extra = profile homeModules.nl-suite-env-extra { };
   optionalVcs = profile homeModules.nl-mod-scm {
     nl-mod-scm = {
       inherit identity;
+      vcs-git.enable = false;
       vcs-mercurial.enable = true;
       vcs-sapling.enable = true;
     };
@@ -50,7 +47,6 @@ let
         identity
         { slug = "testuser"; }
       ];
-      vcs-git.enable = true;
       vcs-jujutsu.enable = true;
       vcs-mercurial.enable = true;
       vcs-sapling.enable = true;
@@ -63,22 +59,26 @@ let
       nl-suite-env-dev
     ];
   } {
-    nl-mod-scm = {
-      vcs-git.enable = false;
-      vcs-jujutsu.enable = false;
-      vcs-checkpoint-msg.enable = false;
-    };
+    nl-mod-scm.vcs-git.enable = false;
   };
+  checkScm =
+    cfg: gitEnabled:
+    let
+      p = cfg.programs;
+    in
+    assert p.git.enable == gitEnabled;
+    assert (p.nl-unmanaged.git.enable or false) == gitEnabled;
+    assert !p.jujutsu.enable;
+    assert !p.mercurial.enable;
+    assert !p.sapling.enable;
+    assert !(builtins.elem "vcs-checkpoint-msg" (map (pkg: pkg.name) cfg.home.packages));
+    assert gitEnabled -> !(pkgs.lib.hasInfix "checkpoint =" cfg.xdg.configFile."git/config".text);
+    cfg.home.activationPackage.drvPath;
   check =
     cfg: baseEnabled: devEnabled: extraEnabled:
     let
       p = cfg.programs;
     in
-    assert (p.nl-unmanaged.git.enable or false) == baseEnabled;
-    assert (builtins.elem "vcs-checkpoint-msg" (map (pkg: pkg.name) cfg.home.packages)) == baseEnabled;
-    assert !p.mercurial.enable;
-    assert !p.sapling.enable;
-    assert p.git.enable == baseEnabled;
     assert p.bash.enable == baseEnabled;
     assert p.fish.enable == baseEnabled;
     assert p.zsh.enable == baseEnabled;
@@ -94,12 +94,11 @@ let
       "zoxide"
     ];
     assert p.btop.enable == baseEnabled;
-    assert p.jujutsu.enable == devEnabled;
     assert (p.nixvim.enable or false) == devEnabled;
     assert ((cfg.home.sessionVariables.EDITOR or null) == "nvim") == devEnabled;
     assert p.tmux.enable == extraEnabled;
     assert p.zellij.enable == extraEnabled;
-    cfg.home.activationPackage.drvPath;
+    checkScm cfg baseEnabled;
 in
 {
   base = check base true false false;
@@ -110,7 +109,6 @@ in
     assert checkpoints.programs.jujutsu.settings.aliases ? checkpoint;
     assert checkpoints.programs.mercurial.aliases ? checkpoint;
     assert checkpoints.programs.sapling.aliases ? checkpoint;
-    assert !(dev.programs.jujutsu.settings.aliases ? checkpoint);
     assert !(optionalVcs.programs.mercurial.aliases ? checkpoint);
     assert !(optionalVcs.programs.sapling.aliases ? checkpoint);
     checkpoints.home.activationPackage.drvPath;
@@ -124,10 +122,6 @@ in
       program.enable && program.iniContent.ui.username == "${identity.name} <${identity.email}>"
     ) [ "mercurial" "sapling" ];
     optionalVcs.home.activationPackage.drvPath;
-  scmDisabled =
-    assert !overridden.programs.git.enable;
-    assert !overridden.programs.nl-unmanaged.git.enable;
-    assert !overridden.programs.jujutsu.enable;
-    assert !(builtins.elem "vcs-checkpoint-msg" (map (pkg: pkg.name) overridden.home.packages));
-    overridden.home.activationPackage.drvPath;
+  scmDefault = checkScm scm true;
+  scmDisabled = checkScm overridden false;
 }

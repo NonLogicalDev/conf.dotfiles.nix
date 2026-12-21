@@ -17,7 +17,7 @@ To build and inspect a profile before activating it:
 nix build '.#homeConfigurations."nonlogical@nonlogicals-mbp".activationPackage'
 ```
 
-The host profile composes the three environment suites with local terminal/editor preferences, personal helper commands, existing tool paths, and an independently pinned Jujutsu version. Shell and Git entrypoints remain editable through the repository's managed include blocks. Changes to durable settings belong in the Nix modules.
+The host profile composes the three environment suites with local terminal/editor preferences, personal helper commands, and existing tool paths. The Mac profile keeps its version pin for optional Jujutsu installs. Shell and Git entrypoints remain editable through the repository's managed include blocks. Changes to durable settings belong in the Nix modules.
 
 The Darwin scaffold is retained for future system management; it is not the activation entrypoint on this Determinate-managed Mac. Other existing Nix profile packages remain installed independently unless Home Manager owns the same package.
 
@@ -46,8 +46,8 @@ Each profile sets `home.stateVersion` and `programs.home-manager.enable` and sel
 
 | Home Manager module | Tools |
 | --- | --- |
-| [nl-suite-env-base](modules/home/nl-suite-env-base.nix) | Shell environment, btop, Git and vcs-checkpoint-msg |
-| [nl-suite-env-dev](modules/home/nl-suite-env-dev.nix) | Jujutsu and Neovim |
+| [nl-suite-env-base](modules/home/nl-suite-env-base.nix) | Shell environment, btop and Git |
+| [nl-suite-env-dev](modules/home/nl-suite-env-dev.nix) | Neovim |
 | [nl-suite-env-extra](modules/home/nl-suite-env-extra.nix) | tmux and Zellij |
 | [nl-suite-graphical](modules/home/nl-suite-graphical.nix) | Fonts and WezTerm |
 
@@ -55,7 +55,7 @@ The [Bazzite profile](hosts/nonlogicals-bazzite/users/nonlogical/home-configurat
 
 ## Source control
 
-Each component of [nl-mod-scm](modules/home/nl-mod-scm/default.nix) defaults to off. The base suite enables Git and the checkpoint helper. The dev suite enables Jujutsu. Sapling and Mercurial stay off until a profile enables them. A profile can override any switch.
+The base suite imports [nl-mod-scm](modules/home/nl-mod-scm/default.nix). Only Git defaults to enabled. Set a switch to `true` in a profile to opt in to another tool, or set `vcs-git.enable = false` to disable Git.
 
 ```nix
 nl-mod-scm = {
@@ -65,10 +65,10 @@ nl-mod-scm = {
     slug = "testuser";
   };
   vcs-git.enable = true;
-  vcs-jujutsu.enable = true;
+  vcs-jujutsu.enable = false;
   vcs-mercurial.enable = false;
   vcs-sapling.enable = false;
-  vcs-checkpoint-msg.enable = true;
+  vcs-checkpoint-msg.enable = false;
 };
 ```
 

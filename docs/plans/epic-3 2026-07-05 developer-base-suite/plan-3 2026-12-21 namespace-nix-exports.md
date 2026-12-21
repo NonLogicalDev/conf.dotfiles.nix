@@ -25,6 +25,7 @@ Use `nl-` for Home Manager modules, library namespaces, the command collection a
 - R11 | rule | human | chat-5e1cbae3c193 | Give each version control system a directory. Define the checkpoint helper directly in `nl-mod-scm/default.nix`.
 - R12 | rule | human | chat-5e1cbae3c193 | Add checkpoint aliases for all four systems. Keep helpers local to each VCS and scripts under `lib/aliases/`. Use one script per tool for other Git, StGit and Jujutsu aliases. Name configuration fragments `cfg-*.nix`.
 - R13 | rule | human | chat-5e1cbae3c193 | Keep native aliases in Nix. Only shell aliases use the Bash libraries. Map short names in configuration to documented `cmd_<full_name>` functions and guard the call to `main` when sourcing the files.
+- R14 | rule | human | chat-5e1cbae3c193 | Enable only Git by default in `nl-mod-scm`. Jujutsu, Mercurial, Sapling and the checkpoint helper require explicit opt-in. This supersedes the suite defaults in A1 and R9.
 
 ## Verification
 
@@ -47,3 +48,5 @@ The btop move preserved all profile derivations. The SCM checks covered all 32 s
 After moving the checkpoint helper into the shared module, all 32 switch combinations passed again. Only the helper changed position in the three package lists. Both Linux builds passed, and their generated home files and activation scripts matched after normalizing store paths.
 
 The alias checks preserved 51 native aliases and resolved 56 shell aliases to documented functions. All four checkpoint commands passed in disposable repositories, including quoted notes, timestamps, subdirectories and empty trees. All 32 switch combinations, the suite evaluations, both Linux builds and the Linux flake check passed. The three profiles kept the same packages, file targets and session settings.
+
+The Git-only default passed the standalone module and suite tests, all 32 explicit switch combinations and the Linux flake check. All three profiles evaluated with Git enabled and no checkpoint alias. Both Linux builds include Git, gh and StGit. Jujutsu, its gum and jq dependencies, and vcs-checkpoint-msg dropped out of the profiles.

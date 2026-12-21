@@ -25,7 +25,11 @@ in
 {
   imports = [ inputs.self.homeModules.nl-unmanaged ];
 
-  options.nl-mod-scm.vcs-git.enable = lib.mkEnableOption "Git with an editable global configuration";
+  options.nl-mod-scm.vcs-git.enable = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = "Whether to enable Git with an editable global configuration.";
+  };
 
   config = lib.mkIf cfg.vcs-git.enable {
     # Keep command dependencies beside the aliases/config that call them. `gh`

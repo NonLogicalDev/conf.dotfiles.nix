@@ -85,7 +85,7 @@ Inside the container:
 ```bash
 zsh -l
 git config --global --includes --list --show-origin
-jj config list --include-defaults
+command -v jj >/dev/null && jj config list --include-defaults
 ls -la ~/.config
 find ~/.config/zsh/rc -maxdepth 3 -type f -print
 find ~/.config/bash/rc -maxdepth 3 -type f -print

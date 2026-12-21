@@ -1,4 +1,4 @@
-{ inputs, lib, ... }:
+{ inputs, ... }:
 
 {
   imports = with inputs.self.homeModules; [
@@ -6,7 +6,5 @@
     nl-mod-shell
   ];
 
-  nl-mod-scm.vcs-git.enable = lib.mkDefault true;
-  nl-mod-scm.vcs-checkpoint-msg.enable = lib.mkDefault true;
   programs.btop.enable = true;
 }

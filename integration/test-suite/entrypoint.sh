@@ -93,7 +93,7 @@ Profile activated for:
 Useful inspection commands:
   zsh -l
   git config --global --includes --list --show-origin
-  jj config list --include-defaults
+  command -v jj >/dev/null && jj config list --include-defaults
   nvim --headless "+checkhealth" "+qa"
   ls -la ~/.config
   find ~/.config/zsh/rc -maxdepth 3 -type f -print
