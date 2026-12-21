@@ -36,7 +36,7 @@ The Darwin scaffold is retained for future system management; it is not the acti
 
 [nl-mod-shell](modules/home/nl-mod-shell/default.nix) configures Bash, Fish, Zsh and their shared environment. It includes Atuin, bat, direnv, eza, fzf, less, mise, vivid and zoxide.
 
-The shell module and [nl-mod-scm](modules/home/nl-mod-scm/default.nix) import [nl-unmanaged](modules/home/nl-unmanaged/default.nix) to keep shell and Git files editable.
+The shell module and [nl-mod-scm](modules/home/nl-mod-scm/README.md) import [nl-mod-unmanaged](modules/home/nl-mod-unmanaged/README.md) to keep shell and Git files editable.
 
 Import [nl-cli-just-global](modules/home/nl-cli-just-global/README.md) separately to define commands under `programs.nl-global-just`.
 
@@ -55,34 +55,11 @@ The [Bazzite profile](hosts/nonlogicals-bazzite/users/nonlogical/home-configurat
 
 ## Source control
 
-The base suite imports [nl-mod-scm](modules/home/nl-mod-scm/default.nix). Only Git defaults to enabled. Set a switch to `true` in a profile to opt in to another tool, or set `vcs-git.enable = false` to disable Git.
-
-```nix
-nl-mod-scm = {
-  identity = {
-    name = "Test User";
-    email = "testuser@example.test";
-    slug = "testuser";
-  };
-  vcs-git.enable = true;
-  vcs-jujutsu.enable = false;
-  vcs-mercurial.enable = false;
-  vcs-sapling.enable = false;
-  vcs-checkpoint-msg.enable = false;
-};
-```
-
-The version control systems share the author name and email. Jujutsu also uses the slug for its bookmark namespace.
-
-To add a system, define its enable option and settings in `nl-mod-scm/vcs-<name>/default.nix` and import the directory in `nl-mod-scm/default.nix`.
+The base suite enables Git. See [nl-mod-scm](modules/home/nl-mod-scm/README.md) for author settings, optional tools and aliases.
 
 ### Checkpoints
 
-With `vcs-checkpoint-msg` enabled, each selected tool provides `checkpoint`. Run `git checkpoint`, `jj checkpoint`, `hg checkpoint` or `sl checkpoint` to save the whole working tree locally. Git rebuilds the index, including partially staged files. Jujutsu starts a new working copy. Mercurial and Sapling include additions and deletions.
-
-Use a quoted note such as `git checkpoint "before refactoring"` or omit it for a timestamp. The role defaults to `manual`. Use `--role agent` to change it.
-
-Each VCS keeps its checkpoint script in `lib/aliases/checkpoint.bash`. Keep native aliases in Nix. For shell aliases, map a shorthand to a full command name in `cfg-*.nix`. For example, `jj sqp` runs `jj-aliases.sh squash_into_parent`, which calls `cmd_squash_into_parent`. Git and StGit use the same pattern in `git-aliases.sh` and `stg-aliases.sh`.
+The [checkpoint commands](modules/home/nl-mod-scm/README.md#save-a-local-checkpoint) are opt-in and save the whole working tree locally.
 
 ## Integration Harnesses
 

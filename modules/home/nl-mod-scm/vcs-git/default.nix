@@ -23,7 +23,7 @@ let
   stgitAliases = import ./cfg-aliases-stgit.nix { inherit lib pkgs; };
 in
 {
-  imports = [ inputs.self.homeModules.nl-unmanaged ];
+  imports = [ inputs.self.homeModules.nl-mod-unmanaged ];
 
   options.nl-mod-scm.vcs-git.enable = lib.mkOption {
     type = lib.types.bool;

@@ -9,7 +9,7 @@
 
 {
   imports = [
-    inputs.self.homeModules.nl-unmanaged
+    inputs.self.homeModules.nl-mod-unmanaged
     ./atuin.nix
     ./sh-bash.nix
     ./sh-fish.nix
