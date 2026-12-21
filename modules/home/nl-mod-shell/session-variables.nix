@@ -16,7 +16,6 @@ pkgs.lib.mergeAttrsList [
     LANG = "en_US.UTF-8";
     LC_ALL = "en_US.UTF-8";
 
-    # The nl-cli-less module configures the pager.
     PAGER = "less";
 
     TERM_ITALICS = "true";

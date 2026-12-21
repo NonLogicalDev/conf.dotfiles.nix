@@ -30,6 +30,7 @@ Use Blueprint's folders by what they produce:
 
 - Use `packages/nl-<category>-<name>` for collections and artifacts. Keep the command name for packages that provide one executable, such as `opn` and `vcs-checkpoint-msg`.
 - Under `modules/home/`, use `nl-cli-<name>` for terminal programs, `nl-app-<name>` for graphical apps and `nl-mod-<name>` for shared settings such as fonts and shells.
+- Keep utilities that form the shared shell environment in `nl-mod-shell/`. Give standalone terminal applications their own `nl-cli-*` entries.
 - Give every `nl-mod-*` module a directory with a `default.nix` entry point. For CLI and graphical apps, use a single `.nix` file unless the app needs companion files.
 - Each `nl-suite-<name>.nix` selects modules from `inputs.self.homeModules`. Keep program settings and dependencies in the modules that use them.
 - `modules/darwin/`, `modules/nixos/`, and `modules/system-manager/` contain shared system modules.

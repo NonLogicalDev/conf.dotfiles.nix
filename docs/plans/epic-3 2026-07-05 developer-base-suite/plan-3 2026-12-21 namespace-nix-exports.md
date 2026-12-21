@@ -17,6 +17,7 @@ Use `nl-` for Home Manager modules, library namespaces, the command collection a
 - R4 | rule | human | chat-5e1cbae3c193 | Use `with inputs.self.homeModules;` on the profile import lists as requested in the follow-up.
 - R5 | rule | human | chat-5e1cbae3c193 | Each suite selects modules in a single file. Use `nl-cli-*` for terminal programs including Git, Global Just and tmux. Use `nl-app-*` for graphical apps. Group the shells in `nl-mod-shell`. The shell and Git modules now own the imports from R3.
 - R6 | rule | human | chat-5e1cbae3c193 | Every `nl-mod-*` export uses a directory with a `default.nix` entry point.
+- R7 | rule | human | chat-5e1cbae3c193 | Group shell utilities in `nl-mod-shell`, including Atuin, bat, direnv, eza, fzf, less, mise, vivid and zoxide. This moves direnv and mise from the dev suite to the base suite.
 
 ## Verification
 
@@ -31,3 +32,5 @@ The x86_64-linux flake check and both Linux profile builds passed. All three env
 After the bootstrap module was removed and the imports simplified, all three profiles evaluated to their previous activation derivations. The Linux builds, standalone suite evaluations and flake check passed.
 
 All 20 extracted modules evaluated independently. The three profiles kept their activation derivations and both Linux builds produced identical store paths. The Linux flake check and Global Just shell tests passed.
+
+After shell consolidation, all 11 remaining application and shared modules evaluated independently. The suite assertions, Linux flake check, Global Just tests and both Linux builds passed. Only the position of atuin-server-tools changed in the three package lists. The generated Linux home files differed only in store paths for man pages and fontconfig.

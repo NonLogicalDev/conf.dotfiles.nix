@@ -34,7 +34,9 @@ The Darwin scaffold is retained for future system management; it is not the acti
 - `hosts/<host>/users/<username>/home/<program>/default.nix` contains per-app user config when the app needs sibling files.
 - `lib/` contains Nix-native helper functions and data that do not produce artifacts by themselves.
 
-[nl-mod-shell](modules/home/nl-mod-shell/default.nix) groups Bash, Fish, Zsh and their shared session settings. It and [nl-cli-git-unmanaged](modules/home/nl-cli-git-unmanaged/default.nix) import [nl-unmanaged](modules/home/nl-unmanaged/default.nix) to keep shell and Git files editable.
+[nl-mod-shell](modules/home/nl-mod-shell/default.nix) configures Bash, Fish, Zsh and their shared environment. It includes Atuin, bat, direnv, eza, fzf, less, mise, vivid and zoxide.
+
+The shell module and [nl-cli-git-unmanaged](modules/home/nl-cli-git-unmanaged/default.nix) import [nl-unmanaged](modules/home/nl-unmanaged/default.nix) to keep shell and Git files editable.
 
 Import [nl-cli-just-global](modules/home/nl-cli-just-global/README.md) separately to define commands under `programs.nl-global-just`.
 
@@ -44,8 +46,8 @@ Each profile sets `home.stateVersion` and `programs.home-manager.enable` and sel
 
 | Home Manager module | Tools |
 | --- | --- |
-| [nl-suite-env-base](modules/home/nl-suite-env-base.nix) | Bash, Fish, Zsh, shell utilities, Atuin, btop and Git |
-| [nl-suite-env-dev](modules/home/nl-suite-env-dev.nix) | Jujutsu, Neovim, direnv and mise |
+| [nl-suite-env-base](modules/home/nl-suite-env-base.nix) | Shell environment, btop, Git and vcs-checkpoint-msg |
+| [nl-suite-env-dev](modules/home/nl-suite-env-dev.nix) | Jujutsu and Neovim |
 | [nl-suite-env-extra](modules/home/nl-suite-env-extra.nix) | tmux and Zellij |
 | [nl-suite-graphical](modules/home/nl-suite-graphical.nix) | Fonts and WezTerm |
 

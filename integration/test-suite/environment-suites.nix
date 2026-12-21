@@ -47,12 +47,20 @@ let
     assert p.bash.enable == baseEnabled;
     assert p.fish.enable == baseEnabled;
     assert p.zsh.enable == baseEnabled;
-    assert p.atuin.enable == baseEnabled;
+    assert builtins.all (name: p.${name}.enable == baseEnabled) [
+      "atuin"
+      "bat"
+      "direnv"
+      "eza"
+      "fzf"
+      "less"
+      "mise"
+      "vivid"
+      "zoxide"
+    ];
     assert p.btop.enable == baseEnabled;
     assert p.jujutsu.enable == devEnabled;
     assert (p.nixvim.enable or false) == devEnabled;
-    assert p.mise.enable == devEnabled;
-    assert p.direnv.enable == devEnabled;
     assert ((cfg.home.sessionVariables.EDITOR or null) == "nvim") == devEnabled;
     assert p.tmux.enable == extraEnabled;
     assert p.zellij.enable == extraEnabled;
