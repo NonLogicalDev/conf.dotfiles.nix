@@ -29,9 +29,5 @@
   # Use the portable shell implementation with the host-provided Zsh SysExt.
   nl-suite-env-base.shell.fzfTab.enableNativeModule = false;
 
-  nl-mod-scm.identity = {
-    name = "NonLogical";
-    email = "oleg@nonlogical.net";
-    slug = "nonlogical";
-  };
+  nl-mod-scm.identity = inputs.self.lib.nl-scm.identities.nonlogical;
 }

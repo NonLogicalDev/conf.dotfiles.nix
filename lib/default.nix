@@ -3,10 +3,10 @@
 # Blueprint imports this directory as the flake's `lib` output.
 # In Nix, importing a directory means evaluating its `default.nix`.
 #
-# Keep this file as a small index. The helpers themselves stay in
-# narrower files under `lib/nl-home/`, while users of the flake can reach
-# them through `inputs.self.lib.nl-home.*`.
+# Expose shared data and helpers through inputs.self.lib.
 {
+  nl-scm.identities = import ./nl-scm/identities.nix;
+
   nl-home = {
     # Helpers for Home Manager modules and activation scripts.
     #

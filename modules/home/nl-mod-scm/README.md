@@ -15,6 +15,8 @@ The [base suite](../nl-suite-env-base.nix) imports [this module](default.nix). *
 }
 ```
 
+The Bazzite and MacBook Pro profiles both select `inputs.self.lib.nl-scm.identities.nonlogical`. Edit the [shared identity](../../../lib/nl-scm/identities.nix) to change the author or bookmark slug on both machines. The integration profile uses its own test identity.
+
 ## Choose tools
 
 Each switch is independent. For example, to use Jujutsu without the Git configuration, set `nl-mod-scm.vcs-git.enable = false;` and `nl-mod-scm.vcs-jujutsu.enable = true;` in your profile. Also set `nl-mod-scm.identity.slug` for personal bookmark names. The slug accepts letters, digits, dots, underscores and hyphens.

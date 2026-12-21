@@ -17,9 +17,5 @@
   home.stateVersion = "25.05";
   programs.home-manager.enable = true;
 
-  nl-mod-scm.identity = {
-    name = "Oleg Utkin";
-    email = "hello@nonlogical.net";
-    slug = "oleg.utkin";
-  };
+  nl-mod-scm.identity = inputs.self.lib.nl-scm.identities.nonlogical;
 }

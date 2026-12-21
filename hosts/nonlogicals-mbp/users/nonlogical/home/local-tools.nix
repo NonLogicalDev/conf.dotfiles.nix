@@ -23,11 +23,8 @@ let
   '';
 in
 {
-  programs.jujutsu = {
-    package = inputs.nixpkgs-jujutsu.legacyPackages.${pkgs.stdenv.hostPlatform.system}.jujutsu;
-    # Preserve the effective local identity, which differs from Git's identity.
-    settings.user.email = lib.mkForce "oleg@nonlogical.net";
-  };
+  programs.jujutsu.package =
+    inputs.nixpkgs-jujutsu.legacyPackages.${pkgs.stdenv.hostPlatform.system}.jujutsu;
 
   home.sessionPath = [
     "${config.home.homeDirectory}/.cargo/bin"
