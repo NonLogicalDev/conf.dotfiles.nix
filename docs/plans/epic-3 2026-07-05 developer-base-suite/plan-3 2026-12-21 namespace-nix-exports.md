@@ -16,6 +16,7 @@ Use `nl-` for Home Manager modules, library namespaces, the command collection a
 - R3 | rule | human | chat-5e1cbae3c193 | The follow-up removes the shared bootstrap module. The base suite imports the shell and Git integrations directly. Profiles retain their Home Manager settings.
 - R4 | rule | human | chat-5e1cbae3c193 | Use `with inputs.self.homeModules;` on the profile import lists as requested in the follow-up.
 - R5 | rule | human | chat-5e1cbae3c193 | Each suite selects modules in a single file. Use `nl-cli-*` for terminal programs including Git, Global Just and tmux. Use `nl-app-*` for graphical apps. Group the shells in `nl-mod-shell`. The shell and Git modules now own the imports from R3.
+- R6 | rule | human | chat-5e1cbae3c193 | Every `nl-mod-*` export uses a directory with a `default.nix` entry point.
 
 ## Verification
 
