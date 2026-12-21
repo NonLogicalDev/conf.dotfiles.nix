@@ -32,24 +32,5 @@
     system-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs =
-    inputs:
-    let
-      outputs = inputs.blueprint { inherit inputs; };
-    in
-    inputs.nixpkgs.lib.mergeAttrsList [
-      outputs
-      {
-        homeModules = builtins.mapAttrs (
-          _name: module:
-          if builtins.isString module || builtins.isPath module then
-            {
-              _file = toString module;
-              imports = [ module ];
-            }
-          else
-            module
-        ) outputs.homeModules;
-      }
-    ];
+  outputs = inputs: inputs.blueprint { inherit inputs; };
 }
